@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://bm4jme5fpdfat"]
+
+[ext_resource type="Script" uid="uid://cv2xhroxu0er0" path="res://scenes&scripts/menu/main_menu.gd" id="1_nl8w3"]
+
+[sub_resource type="StyleBoxFlat" id="ButtonNormal"]
+bg_color = Color(0.172549, 0.160784, 0.278431, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.223529, 0.203922, 0.329412, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="ButtonPressed"]
+bg_color = Color(0.333333, 0.72549, 0.678431, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.447059, 0.839216, 0.788235, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="ButtonHover"]
+bg_color = Color(0.447059, 0.839216, 0.788235, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.447059, 0.839216, 0.788235, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="ButtonFocus"]
+bg_color = Color(0.172549, 0.160784, 0.278431, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.447059, 0.839216, 0.788235, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="MainMenu" type="Control" unique_id=900675070]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_nl8w3")
+
+[node name="BackgroundColor" type="ColorRect" parent="." unique_id=1523823851]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.09, 0.08, 0.17, 1)
+
+[node name="BackgroundImage" type="TextureRect" parent="." unique_id=1889247501]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MainPage" type="CenterContainer" parent="." unique_id=1702120755]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainPanel" type="PanelContainer" parent="MainPage" unique_id=94642910]
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+
+[node name="MainContent" type="VBoxContainer" parent="MainPage/MainPanel" unique_id=788052458]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="MainPage/MainPanel/MainContent" unique_id=1593766288]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.447059, 0.839216, 0.788235, 1)
+theme_override_font_sizes/font_size = 44
+text = "TITLE HERE"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="MainPage/MainPanel/MainContent" unique_id=656829262]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.666667, 0.65098, 0.772549, 1)
+theme_override_font_sizes/font_size = 17
+text = "AAAAAA HAVE TITLTE"
+horizontal_alignment = 1
+
+[node name="StartButton" type="Button" parent="MainPage/MainPanel/MainContent" unique_id=1344350451]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.956863, 0.945098, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.090196, 0.082353, 0.168627, 1)
+theme_override_colors/font_hover_color = Color(0.090196, 0.082353, 0.168627, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("ButtonNormal")
+theme_override_styles/pressed = SubResource("ButtonPressed")
+theme_override_styles/hover = SubResource("ButtonHover")
+theme_override_styles/focus = SubResource("ButtonFocus")
+text = "START GAME"
+
+[node name="OptionsButton" type="Button" parent="MainPage/MainPanel/MainContent" unique_id=897330206]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.956863, 0.945098, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.090196, 0.082353, 0.168627, 1)
+theme_override_colors/font_hover_color = Color(0.090196, 0.082353, 0.168627, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("ButtonNormal")
+theme_override_styles/pressed = SubResource("ButtonPressed")
+theme_override_styles/hover = SubResource("ButtonHover")
+theme_override_styles/focus = SubResource("ButtonFocus")
+text = "OPTIONS"
+
+[node name="ExitButton" type="Button" parent="MainPage/MainPanel/MainContent" unique_id=1854120523]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.956863, 0.945098, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.090196, 0.082353, 0.168627, 1)
+theme_override_colors/font_hover_color = Color(0.090196, 0.082353, 0.168627, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("ButtonNormal")
+theme_override_styles/pressed = SubResource("ButtonPressed")
+theme_override_styles/hover = SubResource("ButtonHover")
+theme_override_styles/focus = SubResource("ButtonFocus")
+text = "EXIT"

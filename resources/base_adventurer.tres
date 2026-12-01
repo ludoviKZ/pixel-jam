@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="AdventurerData" format=3 uid="uid://3u3sqhcxxdp5"]
+
+[ext_resource type="Script" uid="uid://b7uaqhl33wjml" path="res://resources/adventurer_data.gd" id="1_ayxbc"]
+
+[resource]
+script = ExtResource("1_ayxbc")
+metadata/_custom_type_script = "uid://b7uaqhl33wjml"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://d0rx4wsocrr3"]
+
+[ext_resource type="Script" uid="uid://blrbdwv03ww15" path="res://resources/card_data.gd" id="1_4xsfa"]
+
+[resource]
+script = ExtResource("1_4xsfa")
+id = &"spike_pit"
+card_name = "Spike pit"
+damage = 3
+description = "Deals 2 damage to the front dventurer. 
++2 damage if they are a Knight."
+effect_id = &"spike_trap"
+effect_value = 2
+metadata/_custom_type_script = "uid://blrbdwv03ww15"

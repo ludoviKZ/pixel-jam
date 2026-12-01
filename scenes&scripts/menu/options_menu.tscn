@@ -1,0 +1,133 @@
+[gd_scene format=3 uid="uid://2vlrea6hy21t"]
+
+[ext_resource type="Script" uid="uid://cfvesl1ev5sjj" path="res://scenes&scripts/menu/options_menu.gd" id="1_xurnv"]
+
+[sub_resource type="StyleBoxFlat" id="ButtonNormal"]
+bg_color = Color(0.172549, 0.160784, 0.278431, 1)
+border_color = Color(0.223529, 0.203922, 0.329412, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="ButtonHover"]
+bg_color = Color(0.447059, 0.839216, 0.788235, 1)
+border_color = Color(0.447059, 0.839216, 0.788235, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="ButtonPressed"]
+bg_color = Color(0.333333, 0.72549, 0.678431, 1)
+border_color = Color(0.447059, 0.839216, 0.788235, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="ButtonFocus"]
+bg_color = Color(0.172549, 0.160784, 0.278431, 1)
+border_color = Color(0.447059, 0.839216, 0.788235, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="OptionsMenu" type="Control" unique_id=124297116]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xurnv")
+
+[node name="BackgroundColor" type="ColorRect" parent="." unique_id=209012333]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.09, 0.08, 0.17, 1)
+
+[node name="TopAccent" type="ColorRect" parent="." unique_id=2105150381]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 5.0
+mouse_filter = 2
+color = Color(0.447059, 0.839216, 0.788235, 1)
+
+[node name="OptionsPage" type="CenterContainer" parent="." unique_id=1789358518]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="OptionsPanel" type="PanelContainer" parent="OptionsPage" unique_id=1643813066]
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+
+[node name="Margins" type="MarginContainer" parent="OptionsPage/OptionsPanel" unique_id=680509229]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 36
+
+[node name="OptionsContent" type="VBoxContainer" parent="OptionsPage/OptionsPanel/Margins" unique_id=552845288]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="OptionsPage/OptionsPanel/Margins/OptionsContent" unique_id=178695730]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.447059, 0.839216, 0.788235, 1)
+theme_override_font_sizes/font_size = 30
+text = "OPTIONS"
+horizontal_alignment = 1
+
+[node name="VolumeTitle" type="Label" parent="OptionsPage/OptionsPanel/Margins/OptionsContent" unique_id=151026102]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.956863, 0.945098, 1, 1)
+text = "MASTER VOLUME"
+
+[node name="VolumeSlider" type="HSlider" parent="OptionsPage/OptionsPanel/Margins/OptionsContent" unique_id=621321086]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_vertical = 1
+max_value = 1.0
+step = 0.01
+
+[node name="BackButton" type="Button" parent="OptionsPage/OptionsPanel/Margins/OptionsContent" unique_id=1813899940]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.956863, 0.945098, 1, 1)
+theme_override_colors/font_hover_color = Color(0.090196, 0.082353, 0.168627, 1)
+theme_override_colors/font_pressed_color = Color(0.090196, 0.082353, 0.168627, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("ButtonNormal")
+theme_override_styles/hover = SubResource("ButtonHover")
+theme_override_styles/pressed = SubResource("ButtonPressed")
+theme_override_styles/focus = SubResource("ButtonFocus")
+text = "BACK"

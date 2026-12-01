@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://deug7su5nvofh"]
+
+[ext_resource type="Script" uid="uid://blrbdwv03ww15" path="res://resources/card_data.gd" id="1_nxfkk"]
+
+[resource]
+script = ExtResource("1_nxfkk")
+id = &"small_pile"
+card_name = "Small pile of gold"
+room_type = 2
+damage = 2
+modifier_target_room_type = 1
+description = "draw two cards at the end of the turn"
+effect_id = &"draw_eot"
+effect_value = 2
+metadata/_custom_type_script = "uid://blrbdwv03ww15"

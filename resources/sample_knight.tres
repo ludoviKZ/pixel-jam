@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AdventurerData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/adventurer_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"sample_knight"
+hero_name = "Knight"
+hero_class = 0
+max_hp = 6

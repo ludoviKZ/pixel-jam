@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dtoh7yxht23qq"]
+
+[ext_resource type="PackedScene" uid="uid://cvhak4dugwpxc" path="res://crt_filter/crt_filter.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://dhd1joe4ik77y" path="res://scenes/background/sky_buckground.tscn" id="2_0wfyh"]
+
+[node name="main" type="Node2D" unique_id=1883023323]
+
+[node name="crt_filter" parent="." unique_id=1814416166 instance=ExtResource("1_o5qli")]
+
+[node name="buckground" parent="." unique_id=1523526950 instance=ExtResource("2_0wfyh")]

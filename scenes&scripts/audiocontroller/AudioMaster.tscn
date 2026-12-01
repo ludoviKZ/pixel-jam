@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b40hit4sm233t"]
+
+[ext_resource type="Script" uid="uid://dpa82h78pxahj" path="res://scenes&scripts/audiocontroller/Audiocontroller.gd" id="1_t1ahq"]
+
+[node name="Node" type="Node" unique_id=410654856]
+script = ExtResource("1_t1ahq")

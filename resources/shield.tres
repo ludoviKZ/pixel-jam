@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://rpp6147civay"]
+
+[ext_resource type="Script" uid="uid://blrbdwv03ww15" path="res://resources/card_data.gd" id="1_k0e4k"]
+
+[resource]
+script = ExtResource("1_k0e4k")
+id = &"fire_mod"
+card_name = "Fire modification"
+card_type = 2
+damage_type = 2
+damage = 2
+description = "(targets trap room)
+add 2 damage to the trap and change damage to fire"
+effect_id = &"fire_mod"
+effect_value = 2
+metadata/_custom_type_script = "uid://blrbdwv03ww15"

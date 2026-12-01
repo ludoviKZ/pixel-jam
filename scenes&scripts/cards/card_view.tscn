@@ -1,0 +1,50 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes&scripts/cards/card_view.gd" id="1_script"]
+
+[node name="CardView" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Border" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 220, 0, 220, 320, 0, 320)
+color = Color(0.223529, 0.203922, 0.329412, 1)
+
+[node name="Background" type="Polygon2D" parent="."]
+position = Vector2(2, 2)
+polygon = PackedVector2Array(0, 0, 216, 0, 216, 316, 0, 316)
+color = Color(0.19, 0.10, 0.11, 1)
+
+[node name="NameBox" type="Polygon2D" parent="."]
+position = Vector2(8, 8)
+polygon = PackedVector2Array(0, 0, 204, 0, 204, 54, 0, 54)
+color = Color(0.48, 0.25, 0.23, 1)
+
+[node name="DescriptionBox" type="Polygon2D" parent="."]
+position = Vector2(8, 218)
+polygon = PackedVector2Array(0, 0, 204, 0, 204, 94, 0, 94)
+color = Color(0.48, 0.25, 0.23, 1)
+
+[node name="NameLabel" type="Label" parent="."]
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 206.0
+offset_bottom = 54.0
+theme_override_colors/font_color = Color(0.956863, 0.945098, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "Card Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Icon" type="Sprite2D" parent="."]
+position = Vector2(110, 139)
+
+[node name="DescriptionLabel" type="Label" parent="."]
+offset_left = 14.0
+offset_top = 222.0
+offset_right = 206.0
+offset_bottom = 306.0
+theme_override_colors/font_color = Color(0.788235, 0.776471, 0.862745, 1)
+theme_override_font_sizes/font_size = 14
+text = "Card description"
+autowrap_mode = 3

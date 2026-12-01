@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cvhak4dugwpxc"]
+
+[ext_resource type="Shader" uid="uid://ptj7tky7cyhe" path="res://scenes/crt_filter/crt_shader.gdshader" id="1_bb82u"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vt3nt"]
+shader = ExtResource("1_bb82u")
+
+[sub_resource type="QuadMesh" id="QuadMesh_jmhq4"]
+size = Vector2(1280, 720)
+center_offset = Vector3(640, 360, 0)
+
+[node name="crt_filter" type="CanvasLayer" unique_id=1814416166]
+
+[node name="CRT_filter" type="MeshInstance2D" parent="." unique_id=56782700]
+material = SubResource("ShaderMaterial_vt3nt")
+position = Vector2(-122.03395, 3.1499963)
+scale = Vector2(1.2192805, 1.0875)
+mesh = SubResource("QuadMesh_jmhq4")

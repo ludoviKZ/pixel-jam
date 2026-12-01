@@ -1,0 +1,346 @@
+[gd_scene format=3 uid="uid://kdwbxxvnpark"]
+
+[ext_resource type="Script" uid="uid://mwxrrslkwqse" path="res://scenes&scripts/game/main_game.gd" id="1_script"]
+
+[node name="MainGame" type="Node2D" unique_id=1597120276]
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="." unique_id=278275477]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.055, 0.047, 0.09, 1)
+
+[node name="Adventures" type="Node2D" parent="." unique_id=1996560275]
+
+[node name="EnemyPartyPanel" type="ColorRect" parent="Adventures" unique_id=2122469323]
+offset_left = 32.0
+offset_top = 24.0
+offset_right = 252.0
+offset_bottom = 394.0
+color = Color(0.105, 0.09, 0.16, 1)
+
+[node name="EnemyPartyTitle" type="Label" parent="Adventures" unique_id=1342319167]
+offset_left = 42.0
+offset_top = 42.0
+offset_right = 242.0
+offset_bottom = 94.0
+theme_override_colors/font_color = Color(0.956863, 0.945098, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "CURRENT ENEMY PARTY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EnemyPartyList" type="Label" parent="Adventures" unique_id=1597520460]
+offset_left = 48.0
+offset_top = 112.0
+offset_right = 236.0
+offset_bottom = 382.0
+theme_override_colors/font_color = Color(0.74, 0.71, 0.82, 1)
+theme_override_font_sizes/font_size = 17
+text = "Party members
+appear here"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UpcomingPartyOnePanel" type="ColorRect" parent="Adventures" unique_id=463841022]
+offset_left = 280.0
+offset_top = 24.0
+offset_right = 470.0
+offset_bottom = 138.0
+color = Color(0.13, 0.11, 0.19, 1)
+
+[node name="UpcomingPartyTwoPanel" type="ColorRect" parent="Adventures" unique_id=1884400030]
+offset_left = 484.0
+offset_top = 24.0
+offset_right = 674.0
+offset_bottom = 138.0
+color = Color(0.13, 0.11, 0.19, 1)
+
+[node name="UpcomingPartyOneTitle" type="Label" parent="Adventures" unique_id=1779005195]
+offset_left = 288.0
+offset_top = 32.0
+offset_right = 462.0
+offset_bottom = 68.0
+theme_override_colors/font_color = Color(0.956863, 0.945098, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "UPCOMING PARTY"
+horizontal_alignment = 1
+
+[node name="UpcomingPartyOneList" type="Label" parent="Adventures" unique_id=1272815975]
+offset_left = 288.0
+offset_top = 70.0
+offset_right = 462.0
+offset_bottom = 128.0
+theme_override_colors/font_color = Color(0.74, 0.71, 0.82, 1)
+text = "Generated party"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UpcomingPartyTwoTitle" type="Label" parent="Adventures" unique_id=1702824633]
+offset_left = 492.0
+offset_top = 32.0
+offset_right = 666.0
+offset_bottom = 68.0
+theme_override_colors/font_color = Color(0.956863, 0.945098, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "UPCOMING PARTY"
+horizontal_alignment = 1
+
+[node name="UpcomingPartyTwoList" type="Label" parent="Adventures" unique_id=421118329]
+offset_left = 492.0
+offset_top = 70.0
+offset_right = 666.0
+offset_bottom = 128.0
+theme_override_colors/font_color = Color(0.74, 0.71, 0.82, 1)
+text = "Generated party"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Rooms" type="Node2D" parent="." unique_id=1255221146]
+
+[node name="RoomPath1" type="Polygon2D" parent="Rooms" unique_id=89492071]
+color = Color(0.48, 0.4, 0.58, 1)
+polygon = PackedVector2Array(400, 309, 450, 309, 450, 313, 400, 313)
+
+[node name="RoomPath2" type="Polygon2D" parent="Rooms" unique_id=1164906192]
+color = Color(0.48, 0.4, 0.58, 1)
+polygon = PackedVector2Array(560, 309, 610, 309, 610, 313, 560, 313)
+
+[node name="RoomPath3" type="Polygon2D" parent="Rooms" unique_id=963720806]
+color = Color(0.48, 0.4, 0.58, 1)
+polygon = PackedVector2Array(720, 309, 770, 309, 770, 313, 720, 313)
+
+[node name="BossPath" type="Polygon2D" parent="Rooms" unique_id=1754905609]
+color = Color(0.48, 0.4, 0.58, 1)
+polygon = PackedVector2Array(880, 309, 1000, 309, 1000, 313, 880, 313)
+
+[node name="CurrentRoomSlot" type="ColorRect" parent="Rooms" unique_id=1467224243]
+offset_left = 290.0
+offset_top = 252.0
+offset_right = 400.0
+offset_bottom = 376.0
+color = Color(0.13, 0.11, 0.19, 1)
+
+[node name="RoomOneSlot" type="ColorRect" parent="Rooms" unique_id=1315861337]
+offset_left = 450.0
+offset_top = 252.0
+offset_right = 560.0
+offset_bottom = 376.0
+color = Color(0.13, 0.11, 0.19, 1)
+
+[node name="RoomOneLabel" type="Label" parent="Rooms" unique_id=1978545985]
+offset_left = 458.0
+offset_top = 260.0
+offset_right = 552.0
+offset_bottom = 368.0
+theme_override_colors/font_color = Color(0.74, 0.71, 0.82, 1)
+theme_override_font_sizes/font_size = 15
+text = "ROOM 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RoomTwoSlot" type="ColorRect" parent="Rooms" unique_id=695373606]
+offset_left = 610.0
+offset_top = 252.0
+offset_right = 720.0
+offset_bottom = 376.0
+color = Color(0.13, 0.11, 0.19, 1)
+
+[node name="RoomTwoLabel" type="Label" parent="Rooms" unique_id=2122831218]
+offset_left = 618.0
+offset_top = 260.0
+offset_right = 712.0
+offset_bottom = 368.0
+theme_override_colors/font_color = Color(0.74, 0.71, 0.82, 1)
+theme_override_font_sizes/font_size = 15
+text = "ROOM 2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RoomThreeSlot" type="ColorRect" parent="Rooms" unique_id=65050008]
+offset_left = 770.0
+offset_top = 252.0
+offset_right = 880.0
+offset_bottom = 376.0
+color = Color(0.13, 0.11, 0.19, 1)
+
+[node name="RoomThreeLabel" type="Label" parent="Rooms" unique_id=267407266]
+offset_left = 778.0
+offset_top = 260.0
+offset_right = 872.0
+offset_bottom = 368.0
+theme_override_colors/font_color = Color(0.74, 0.71, 0.82, 1)
+theme_override_font_sizes/font_size = 15
+text = "ROOM 3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BossRoom" type="ColorRect" parent="Rooms" unique_id=1712766098]
+offset_left = 1000.0
+offset_top = 222.0
+offset_right = 1220.0
+offset_bottom = 406.0
+color = Color(0.105, 0.09, 0.16, 1)
+
+[node name="BossRoomLabel" type="Label" parent="Rooms" unique_id=1014836183]
+offset_left = 1012.0
+offset_top = 234.0
+offset_right = 1208.0
+offset_bottom = 394.0
+theme_override_colors/font_color = Color(0.956863, 0.78, 0.58, 1)
+theme_override_font_sizes/font_size = 22
+text = "BOSS ROOM"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DeckAndHand" type="Node2D" parent="." unique_id=891233071]
+
+[node name="DeckPanel" type="ColorRect" parent="DeckAndHand" unique_id=1296266953]
+offset_left = 64.0
+offset_top = 520.0
+offset_right = 214.0
+offset_bottom = 694.0
+color = Color(0.105, 0.09, 0.16, 1)
+
+[node name="DeckTitle" type="Label" parent="DeckAndHand" unique_id=1134337489]
+offset_left = 76.0
+offset_top = 540.0
+offset_right = 202.0
+offset_bottom = 588.0
+theme_override_colors/font_color = Color(0.956863, 0.945098, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "DECK"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DeckCount" type="Label" parent="DeckAndHand" unique_id=1057644877]
+offset_left = 76.0
+offset_top = 592.0
+offset_right = 202.0
+offset_bottom = 674.0
+theme_override_colors/font_color = Color(0.74, 0.71, 0.82, 1)
+theme_override_font_sizes/font_size = 17
+text = "-- cards"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HandSlot1" type="ColorRect" parent="DeckAndHand" unique_id=988057317]
+offset_left = 268.0
+offset_top = 510.0
+offset_right = 398.0
+offset_bottom = 698.0
+color = Color(0.13, 0.11, 0.19, 1)
+
+[node name="HandSlot2" type="ColorRect" parent="DeckAndHand" unique_id=1365047257]
+offset_left = 403.0
+offset_top = 510.0
+offset_right = 533.0
+offset_bottom = 698.0
+color = Color(0.13, 0.11, 0.19, 1)
+
+[node name="HandSlot3" type="ColorRect" parent="DeckAndHand" unique_id=173388778]
+offset_left = 538.0
+offset_top = 510.0
+offset_right = 668.0
+offset_bottom = 698.0
+color = Color(0.13, 0.11, 0.19, 1)
+
+[node name="HandSlot4" type="ColorRect" parent="DeckAndHand" unique_id=51813407]
+offset_left = 673.0
+offset_top = 510.0
+offset_right = 803.0
+offset_bottom = 698.0
+color = Color(0.13, 0.11, 0.19, 1)
+
+[node name="HandSlot5" type="ColorRect" parent="DeckAndHand" unique_id=1051996690]
+offset_left = 808.0
+offset_top = 510.0
+offset_right = 938.0
+offset_bottom = 698.0
+color = Color(0.13, 0.11, 0.19, 1)
+
+[node name="HandSlot6" type="ColorRect" parent="DeckAndHand" unique_id=161337866]
+offset_left = 943.0
+offset_top = 510.0
+offset_right = 1073.0
+offset_bottom = 698.0
+color = Color(0.13, 0.11, 0.19, 1)
+
+[node name="HandSlot1Label" type="Label" parent="DeckAndHand" unique_id=204010577]
+offset_left = 280.0
+offset_top = 520.0
+offset_right = 390.0
+offset_bottom = 688.0
+theme_override_colors/font_color = Color(0.74, 0.71, 0.82, 1)
+text = "CARD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HandSlot2Label" type="Label" parent="DeckAndHand" unique_id=2055274833]
+offset_left = 415.0
+offset_top = 520.0
+offset_right = 525.0
+offset_bottom = 688.0
+theme_override_colors/font_color = Color(0.74, 0.71, 0.82, 1)
+text = "CARD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HandSlot3Label" type="Label" parent="DeckAndHand" unique_id=1578893610]
+offset_left = 550.0
+offset_top = 520.0
+offset_right = 660.0
+offset_bottom = 688.0
+theme_override_colors/font_color = Color(0.74, 0.71, 0.82, 1)
+text = "CARD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HandSlot4Label" type="Label" parent="DeckAndHand" unique_id=807414854]
+offset_left = 685.0
+offset_top = 520.0
+offset_right = 795.0
+offset_bottom = 688.0
+theme_override_colors/font_color = Color(0.74, 0.71, 0.82, 1)
+text = "CARD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HandSlot5Label" type="Label" parent="DeckAndHand" unique_id=238916823]
+offset_left = 818.0
+offset_top = 520.0
+offset_right = 928.0
+offset_bottom = 688.0
+theme_override_colors/font_color = Color(0.74, 0.71, 0.82, 1)
+text = "CARD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HandSlot6Label" type="Label" parent="DeckAndHand" unique_id=285578713]
+offset_left = 953.0
+offset_top = 520.0
+offset_right = 1063.0
+offset_bottom = 688.0
+theme_override_colors/font_color = Color(0.74, 0.71, 0.82, 1)
+text = "CARD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TurnStatus" type="Label" parent="."]
+offset_left = 1080.0
+offset_top = 540.0
+offset_right = 1250.0
+offset_bottom = 606.0
+theme_override_colors/font_color = Color(0.956863, 0.945098, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "Party 1/3\nPlayer turn"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EndTurnButton" type="Button" parent="."]
+offset_left = 1090.0
+offset_top = 620.0
+offset_right = 1240.0
+offset_bottom = 674.0
+theme_override_colors/font_color = Color(0.956863, 0.945098, 1, 1)
+text = "END TURN"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AdventurerData" format=3 uid="uid://cq7woal8mjl8n"]
+
+[ext_resource type="Script" uid="uid://b7uaqhl33wjml" path="res://resources/adventurer_data.gd" id="1_s6smg"]
+
+[resource]
+script = ExtResource("1_s6smg")
+id = &"Rouge_base"
+hero_name = "Rouge"
+hero_class = 1
+max_hp = 5
+ability_description = "negate the first trap room the party runs into"
+on_enter_room_skill = &"disarm_first_trap"
+metadata/_custom_type_script = "uid://b7uaqhl33wjml"
