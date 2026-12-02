@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://kdwbxxvnpark"]
 
 [ext_resource type="Script" uid="uid://mwxrrslkwqse" path="res://scenes&scripts/game/main_game.gd" id="1_script"]
+[ext_resource type="Script" path="res://scenes&scripts/game/room_board.gd" id="2_room_board"]
+[ext_resource type="Script" path="res://scenes&scripts/game/card_hand.gd" id="3_card_hand"]
 
 [node name="MainGame" type="Node2D" unique_id=1597120276]
 script = ExtResource("1_script")
@@ -97,6 +99,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Rooms" type="Node2D" parent="." unique_id=1255221146]
+script = ExtResource("2_room_board")
 
 [node name="RoomPath1" type="Polygon2D" parent="Rooms" unique_id=89492071]
 color = Color(0.48, 0.4, 0.58, 1)
@@ -194,6 +197,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="DeckAndHand" type="Node2D" parent="." unique_id=891233071]
+script = ExtResource("3_card_hand")
 
 [node name="DeckPanel" type="ColorRect" parent="DeckAndHand" unique_id=1296266953]
 offset_left = 64.0
@@ -326,18 +330,19 @@ text = "CARD"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TurnStatus" type="Label" parent="."]
+[node name="TurnStatus" type="Label" parent="." unique_id=1915498887]
 offset_left = 1080.0
 offset_top = 540.0
 offset_right = 1250.0
 offset_bottom = 606.0
 theme_override_colors/font_color = Color(0.956863, 0.945098, 1, 1)
 theme_override_font_sizes/font_size = 16
-text = "Party 1/3\nPlayer turn"
+text = "Party 1/3
+Player turn"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="EndTurnButton" type="Button" parent="."]
+[node name="EndTurnButton" type="Button" parent="." unique_id=1068933062]
 offset_left = 1090.0
 offset_top = 620.0
 offset_right = 1240.0

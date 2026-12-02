@@ -2,17 +2,14 @@ shader_type canvas_item;
 render_mode unshaded, skip_vertex_transform;
 uniform sampler2D screen_texture: hint_screen_texture, filter_linear_mipmap;
 
-// to change size go to CRT_filter -> mesh -> size 
-// to center filter go to CRT_filter -> mesh -> center offcet ( half the size ) 
- 
-// CONTROLS:
-const float curvature = 12.0;                         // recommended = 6.0 
-const float horizontal_lines = 480.0;                // recommended = 180
+
+const float curvature = 12.0;                     
+const float horizontal_lines = 480.0;             
 uniform float vignette_multiplier: hint_range(0.0, 1.5) = 0.45;
-const float bleed = 0.05;                             // recommended = 0.2
-const float static = 0.05;                            // recommended = 0.1  [ MAKE SURE ITS ENABLE DOWN ]
-const float green_tint = 2.5;                        // recommended = 2.5  [ MAKE SURE ITS ENABLE DOWN ]
-const float warm_tint = 1.4;                         // recommended = 1.3  [ MAKE SURE ITS ENABLE DOWN ]
+const float bleed = 0.05;                           
+const float static = 0.05;                          
+const float green_tint = 2.5;                      
+const float warm_tint = 1.4;                        
 
 
 
@@ -28,13 +25,7 @@ void fragment() {
 	COLOR = step(0.5, texture(TEXTURE, UV));
 	COLOR = vec4(screen_color, 1.0);
 
-// Analog TV Static  [ delete // to enable or add // to disable ]
 	COLOR.rgb += (fract(sin(dot(SCREEN_UV / SCREEN_PIXEL_SIZE + TIME, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * static;
 
-// game boy tint  [ delete // to enable or add // to disable ]
-	//COLOR.rgb = mix(vec3(0.1, 0.15, 0.05), vec3(0.6, 0.75, 0.1), (COLOR.r + COLOR.g + COLOR.b) / green_tint);
-
-// warm tint  [ delete // to enable or add // to disable ]
-	//COLOR.rgb *= vec3(warm_tint, 0.98, 0.90);
 
 }

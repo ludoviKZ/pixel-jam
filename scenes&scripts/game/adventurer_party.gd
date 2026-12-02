@@ -1,0 +1,90 @@
+extends Node
+class_name AdventurerParty
+
+var party_data: PartyData
+var adventurers: Array[Adventurer] = []
+
+
+func setup(data: PartyData) -> void:
+	if data == null:
+		push_error("AdventurerParty: Cannot set up a party from empty data.")
+		return
+
+	party_data = data
+	for adventurer in adventurers:
+		remove_child(adventurer)
+		adventurer.queue_free()
+	adventurers.clear()
+
+	for adventurer_data in party_data.members:
+		if adventurer_data == null:
+			push_warning("AdventurerParty: Ignoring an empty adventurer in %s." % party_data.party_name)
+			continue
+		var adventurer := Adventurer.new()
+		adventurer.name = String(adventurer_data.id)
+		adventurer.setup(adventurer_data)
+		add_child(adventurer)
+		adventurers.append(adventurer)
+
+
+func get_party_name() -> String:
+	return party_data.party_name if party_data != null else "Unknown Party"
+
+
+func get_alive() -> Array[Adventurer]:
+	var alive: Array[Adventurer] = []
+	for adventurer in adventurers:
+		if adventurer.is_alive():
+			alive.append(adventurer)
+	return alive
+
+
+func get_front() -> Adventurer:
+	var alive := get_alive()
+	return alive[0] if not alive.is_empty() else null
+
+
+func get_last() -> Adventurer:
+	var alive := get_alive()
+	return alive[-1] if not alive.is_empty() else null
+
+
+func get_by_index(index: int) -> Adventurer:
+	var alive := get_alive()
+	if alive.is_empty():
+		return null
+	if index < 0:
+		index = maxi(0, alive.size() + index)
+	return alive[mini(index, alive.size() - 1)]
+
+
+func get_first_with_class(target_class: AdventurerData.HeroClass) -> Adventurer:
+	for adventurer in get_alive():
+		if adventurer.data.hero_class == target_class:
+			return adventurer
+	return null
+
+
+func get_status_lines() -> Array[String]:
+	var lines: Array[String] = []
+	for adventurer in adventurers:
+		lines.append(adventurer.get_status_text())
+	return lines
+
+
+func resolve_room(room, dungeon: Node) -> bool:
+	for adventurer in get_alive():
+		var skill_context := {
+			"adventurer": adventurer,
+			"room": room
+		}
+		AdventurerSkills.trigger(adventurer.data.on_enter_room_skill, skill_context)
+		if skill_context.get("cancel_room_damage", false):
+			return false
+
+	var room_context := {
+		"dungeon": dungeon,
+		"party": self,
+		"room": room
+	}
+	return CardEffects.execute(room.get("card_data"), room_context)

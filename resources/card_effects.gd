@@ -67,8 +67,8 @@ static func room_deal_typed_damage(ctx: Dictionary) -> void:
 		adventurer.take_damage(card.damage, card.damage_type)
 
 func spike_trap(ctx: Dictionary) -> void:
-	var party: Array = ctx.get("party", [])
-	var front = PartyManager.get_front(party)
+	var party = ctx.get("party")
+	var front = party.get_front() if party != null else null
 	var card: CardData = ctx.get("card")
 	var room = ctx.get("room")
 	var bonus: int = ctx.get("value", 2)
@@ -76,17 +76,22 @@ func spike_trap(ctx: Dictionary) -> void:
 
 	if front == null or card == null:
 		return
-	var damage := card.damage + (room.bonus_damage if room != null else 0)
+	var room_bonus_damage: int = 0
+	if room != null:
+		room_bonus_damage = int(room.get("bonus_damage"))
+	var damage: int = card.damage + room_bonus_damage
 	if front.data.hero_class == AdventurerData.HeroClass.KNIGHT:
 		damage += bonus
-	if room != null and room.override_damage_type >= 0:
-		dmg_type = room.override_damage_type
+	if room != null:
+		var override_damage_type: int = int(room.get("override_damage_type"))
+		if override_damage_type >= 0:
+			dmg_type = override_damage_type
 	front.take_damage(damage, dmg_type)
 
 func goblin(ctx: Dictionary) -> void:
-	var party: Array = ctx.get("party", [])
-	var front = PartyManager.get_front(party)
-	var last = PartyManager.get_last(party)
+	var party = ctx.get("party")
+	var front = party.get_front() if party != null else null
+	var last = party.get_last() if party != null else null
 	var card: CardData = ctx.get("card")
 	var room = ctx.get("room")
 	var bonus: int = ctx.get("value", 2)
@@ -95,15 +100,20 @@ func goblin(ctx: Dictionary) -> void:
 		return
 
 	var target = front
-	var damage := card.damage + (room.bonus_damage if room != null else 0)
+	var room_bonus_damage: int = 0
+	if room != null:
+		room_bonus_damage = int(room.get("bonus_damage"))
+	var damage: int = card.damage + room_bonus_damage
 	if last and last.data.hero_class == AdventurerData.HeroClass.PRIEST:
 		target = last
 		damage += bonus
 		ctx["target_mode"] = CardData.TargetPosition.LAST
 	if target == null:
 		return
-	if room != null and room.override_damage_type >= 0:
-		dmg_type = room.override_damage_type
+	if room != null:
+		var override_damage_type: int = int(room.get("override_damage_type"))
+		if override_damage_type >= 0:
+			dmg_type = override_damage_type
 	target.take_damage(damage, dmg_type)
 
 func draw_eot(ctx: Dictionary) -> void:
