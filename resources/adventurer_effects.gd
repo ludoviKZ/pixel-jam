@@ -20,7 +20,7 @@ static func disarm_first_trap(ctx: Dictionary) -> void:
 		hero.has_used_ability = true
 		ctx["cancel_room_damage"] = true
 
-# Example: Cleric heals self when surviving a room
+# Priest: heals self after each room it survives (use as on_exit_room_skill)
 static func heal_on_survive(ctx: Dictionary) -> void:
 	var hero = ctx.get("adventurer")
 	var heal_amount: int = ctx.get("value", 1)

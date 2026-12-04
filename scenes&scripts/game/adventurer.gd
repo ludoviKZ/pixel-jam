@@ -17,6 +17,7 @@ func take_damage(amount: int, damage_type: int = CardData.DamageType.FIS) -> voi
 	hp = maxi(0, hp - applied_damage)
 	AdventurerSkills.trigger(data.on_take_damage_skill, {
 		"adventurer": self,
+		"value": data.skill_value,
 		"damage": applied_damage,
 		"damage_type": damage_type
 	})

@@ -60,61 +60,75 @@ static func boss_heal_hp(ctx: Dictionary) -> void:
 
 # 2. ROOM EFFECTS 
 
+# Shared helpers: every room that deals damage goes through these, so modifiers
+# (bonus_damage / override_damage_type on the RoomState) always apply the same way.
+static func _room_damage(card: CardData, room) -> int:
+	var damage: int = card.damage
+	if room != null:
+		damage += int(room.get("bonus_damage"))
+	return damage
+
+static func _room_damage_type(ctx: Dictionary) -> int:
+	var dmg_type: int = ctx.get("damage_type", CardData.DamageType.FIS)
+	var room = ctx.get("room")
+	if room != null:
+		var override_damage_type: int = int(room.get("override_damage_type"))
+		if override_damage_type >= 0:
+			dmg_type = override_damage_type
+	return dmg_type
+
+static func _get_targets(party, target_position: int) -> Array:
+	if party == null:
+		return []
+	match target_position:
+		CardData.TargetPosition.LAST:
+			var last = party.get_last()
+			return [last] if last != null else []
+		CardData.TargetPosition.ALL:
+			return party.get_alive()
+		_:
+			var front = party.get_front()
+			return [front] if front != null else []
+
+# Generic room: deals card.damage (+ modifiers) to the card's base_target.
+# Use this as effect_id for simple rooms that need no special rule.
 static func room_deal_typed_damage(ctx: Dictionary) -> void:
-	var adventurer = ctx.get("adventurer")
 	var card: CardData = ctx.get("card")
-	if adventurer and card:
-		adventurer.take_damage(card.damage, card.damage_type)
+	if card == null:
+		return
+	var damage := _room_damage(card, ctx.get("room"))
+	var dmg_type := _room_damage_type(ctx)
+	for target in _get_targets(ctx.get("party"), card.base_target):
+		target.take_damage(damage, dmg_type)
 
 func spike_trap(ctx: Dictionary) -> void:
 	var party = ctx.get("party")
 	var front = party.get_front() if party != null else null
 	var card: CardData = ctx.get("card")
-	var room = ctx.get("room")
 	var bonus: int = ctx.get("value", 2)
-	var dmg_type: int = ctx.get("damage_type", CardData.DamageType.FIS)
-
 	if front == null or card == null:
 		return
-	var room_bonus_damage: int = 0
-	if room != null:
-		room_bonus_damage = int(room.get("bonus_damage"))
-	var damage: int = card.damage + room_bonus_damage
+	var damage := _room_damage(card, ctx.get("room"))
 	if front.data.hero_class == AdventurerData.HeroClass.KNIGHT:
 		damage += bonus
-	if room != null:
-		var override_damage_type: int = int(room.get("override_damage_type"))
-		if override_damage_type >= 0:
-			dmg_type = override_damage_type
-	front.take_damage(damage, dmg_type)
+	front.take_damage(damage, _room_damage_type(ctx))
 
 func goblin(ctx: Dictionary) -> void:
 	var party = ctx.get("party")
-	var front = party.get_front() if party != null else null
-	var last = party.get_last() if party != null else null
 	var card: CardData = ctx.get("card")
-	var room = ctx.get("room")
 	var bonus: int = ctx.get("value", 2)
-	var dmg_type: int = ctx.get("damage_type", CardData.DamageType.FIS)
-	if card == null:
+	if party == null or card == null:
 		return
-
-	var target = front
-	var room_bonus_damage: int = 0
-	if room != null:
-		room_bonus_damage = int(room.get("bonus_damage"))
-	var damage: int = card.damage + room_bonus_damage
+	var target = party.get_front()
+	var last = party.get_last()
+	var damage := _room_damage(card, ctx.get("room"))
 	if last and last.data.hero_class == AdventurerData.HeroClass.PRIEST:
 		target = last
 		damage += bonus
 		ctx["target_mode"] = CardData.TargetPosition.LAST
 	if target == null:
 		return
-	if room != null:
-		var override_damage_type: int = int(room.get("override_damage_type"))
-		if override_damage_type >= 0:
-			dmg_type = override_damage_type
-	target.take_damage(damage, dmg_type)
+	target.take_damage(damage, _room_damage_type(ctx))
 
 func draw_eot(ctx: Dictionary) -> void:
 	var dungeon = ctx.get("dungeon")
@@ -144,4 +158,13 @@ static func mod_override_damage_type(ctx: Dictionary) -> void:
 	if target_room:
 		target_room.override_damage_type = new_type
 		target_room.applied_modifiers.append(ctx.get("card"))
-		
+
+# Generic elemental modifier: +value damage and the room deals the modifier
+# card's own damage_type (e.g. Ice weapons). fire_mod is a hard-coded version of this.
+static func mod_typed_damage(ctx: Dictionary) -> void:
+	var target_room = ctx.get("target_room")
+	var card: CardData = ctx.get("card")
+	if target_room and card:
+		target_room.bonus_damage += ctx.get("value", 1)
+		target_room.override_damage_type = card.damage_type
+		target_room.applied_modifiers.append(card)

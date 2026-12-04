@@ -22,7 +22,6 @@ void fragment() {
 	vec3 vignette = vec3(length(pow(abs(centered_uv), vec2(4.0))/ 3.0));
 	vec3 screen_color = textureLod(screen_texture, (warped_uv + 1.0) / 2.0, bleed).rgb * cutoff * lines;
 	screen_color -= vignette * vignette_multiplier;
-	COLOR = step(0.5, texture(TEXTURE, UV));
 	COLOR = vec4(screen_color, 1.0);
 
 	COLOR.rgb += (fract(sin(dot(SCREEN_UV / SCREEN_PIXEL_SIZE + TIME, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * static;

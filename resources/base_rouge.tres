@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_s6smg")
 id = &"Rouge_base"
-hero_name = "Rouge"
+hero_name = "Rogue"
 hero_class = 1
 max_hp = 5
 ability_description = "negate the first trap room the party runs into"

@@ -4,4 +4,11 @@
 
 [resource]
 script = ExtResource("1_4b83b")
+id = &"small_pile"
+card_name = "Small pile of gold"
+room_type = 2
+damage = 0
+description = "At the end of the turn, draw 2 additional cards (hand can go up to 8)."
+effect_id = &"draw_eot"
+effect_value = 2
 metadata/_custom_type_script = "uid://blrbdwv03ww15"

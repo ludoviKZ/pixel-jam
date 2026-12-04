@@ -4,18 +4,52 @@ class_name MainGame
 enum GameState { PLAYER_TURN, AUTO_RESOLUTION, BOSS_FIGHT, COMPLETE }
 
 class BossState extends RefCounted:
-	var max_hp: int = 20
-	var hp: int = 20
+	signal changed
+
+	var max_hp: int = 25
+	var hp: int = 25
 	var shield: int = 0
+	var attack: int = 3
+
+	func setup(new_max_hp: int, new_attack: int) -> void:
+		max_hp = maxi(new_max_hp, 1)
+		hp = max_hp
+		shield = 0
+		attack = maxi(new_attack, 0)
+		changed.emit()
+
+	# Shield absorbs damage first, the rest goes to HP.
+	func take_damage(amount: int) -> void:
+		var remaining := maxi(amount, 0)
+		var absorbed := mini(shield, remaining)
+		shield -= absorbed
+		remaining -= absorbed
+		hp = maxi(0, hp - remaining)
+		changed.emit()
+
+	func is_alive() -> bool:
+		return hp > 0
 
 	func add_shield(amount: int) -> void:
 		shield += maxi(amount, 0)
+		changed.emit()
 
 	func heal(amount: int) -> void:
 		hp = mini(max_hp, hp + maxi(amount, 0))
+		changed.emit()
 
 
 const ADVENTURER_PARTY_SCENE: PackedScene = preload("res://scenes&scripts/game/adventurer_party.tscn")
+const RESOLUTION_STEP_DELAY: float = 1.5
+const BOSS_ROUND_DELAY: float = 1.0
+const END_OF_RUN_DELAY: float = 2.5
+# Safety cap so a fight where nobody can deal damage can't loop forever
+const MAX_BOSS_ROUNDS: int = 30
+
+@export var boss_max_hp: int = 25
+@export var boss_attack: int = 3
+## How many cards the player may play each turn (rooms, modifiers and buffs all count)
+@export var cards_per_turn: int = 4
 
 @export var party_rosters: Array[PartyData] = [
 	preload("res://resources/party_one.tres"),
@@ -29,11 +63,18 @@ var current_party: AdventurerParty
 var boss_state := BossState.new()
 var game_state: GameState = GameState.PLAYER_TURN
 var current_party_index: int = -1
+# Bonus cards earned during the adventure (e.g. Small pile of gold). They are drawn
+# on top of the normal refill at the start of the next turn, up to an 8-card hand.
 var pending_end_turn_draw: int = 0
+var cards_played_this_turn: int = 0
 
 @onready var turn_status_label: Label = $TurnStatus
 @onready var end_turn_button: Button = $EndTurnButton
 @onready var enemy_party_list: Label = $Adventures/EnemyPartyList
+@onready var boss_hp_label: Label = $BossHPLabel
+@onready var boss_hp_bar: ProgressBar = $BossHPBar
+@onready var boss_shield_label: Label = $BossShieldLabel
+@onready var boss_shield_bar: ProgressBar = $BossShieldBar
 @onready var upcoming_party_lists: Array[Label] = [
 	$Adventures/UpcomingPartyOneList,
 	$Adventures/UpcomingPartyTwoList
@@ -44,6 +85,9 @@ func _ready() -> void:
 	room_board.initialize()
 	card_hand.initialize()
 	end_turn_button.pressed.connect(_end_player_turn)
+	room_board.cards_discarded.connect(card_hand.discard_cards)
+	boss_state.changed.connect(_update_boss_bars)
+	boss_state.setup(boss_max_hp, boss_attack)
 	_start_party(0)
 
 
@@ -67,11 +111,10 @@ func _input(event: InputEvent) -> void:
 
 func _start_party(party_index: int) -> void:
 	if party_index < 0 or party_index >= party_rosters.size():
-		_return_to_main_menu()
+		_end_run(true)
 		return
 
-	if current_party_index >= 0:
-		_clear_room_layout()
+	# The dungeon (rooms + modifiers) persists from party to party.
 	current_party_index = party_index
 	if party_rosters[party_index] == null:
 		push_error("MainGame: Party %d has no party data." % (party_index + 1))
@@ -93,9 +136,22 @@ func _start_party(party_index: int) -> void:
 		_advance_party()
 		return
 
-	draw_cards(CardHand.MAX_HAND_SIZE - card_hand.get_hand_size())
+	_start_player_turn()
 	_update_party_labels()
 	_set_game_state(GameState.PLAYER_TURN)
+
+
+func _start_player_turn() -> void:
+	cards_played_this_turn = 0
+	# Refill to the base hand size, then add any bonus draws on top (max 8 cards).
+	card_hand.refill_hand(CardHand.BASE_HAND_SIZE)
+	if pending_end_turn_draw > 0:
+		draw_cards(pending_end_turn_draw)
+		pending_end_turn_draw = 0
+
+
+func get_plays_left() -> int:
+	return maxi(cards_per_turn - cards_played_this_turn, 0)
 
 
 func _end_player_turn() -> void:
@@ -129,39 +185,64 @@ func _resolve_party_adventure() -> void:
 				party_rosters.size(),
 				room_index + 1
 			]
-		await get_tree().create_timer(0.35).timeout
-
-	if pending_end_turn_draw > 0:
-		draw_cards(pending_end_turn_draw)
-		pending_end_turn_draw = 0
+		await get_tree().create_timer(RESOLUTION_STEP_DELAY).timeout
 
 	if current_party.get_alive().is_empty():
 		_advance_party()
 		return
 
 	_set_game_state(GameState.BOSS_FIGHT)
-	await get_tree().create_timer(0.35).timeout
-	boss_fight()
-	if boss_state.hp <= 0:
-		_return_to_main_menu()
-	else:
-		_advance_party()
+	await get_tree().create_timer(RESOLUTION_STEP_DELAY).timeout
+	await boss_fight()
+	_advance_party()
 
 
+# The surviving adventurers reach the boss room. Each round the boss hits the
+# front adventurer, then every adventurer still standing hits the boss.
+# Ends when either side is wiped out.
 func boss_fight() -> void:
-	pass
+	var round_number := 1
+	while boss_state.is_alive() and not current_party.get_alive().is_empty() and round_number <= MAX_BOSS_ROUNDS:
+		var lines: Array[String] = ["Boss fight - round %d" % round_number]
+
+		var target := current_party.get_front()
+		target.take_damage(boss_state.attack)
+		lines.append("Boss hits %s for %d" % [target.data.hero_name, boss_state.attack])
+
+		var party_damage := 0
+		for adventurer in current_party.get_alive():
+			party_damage += maxi(adventurer.data.attack, 0)
+		if party_damage > 0:
+			boss_state.take_damage(party_damage)
+			lines.append("Party deals %d" % party_damage)
+
+		turn_status_label.text = "\n".join(lines)
+		_update_party_labels()
+		await get_tree().create_timer(BOSS_ROUND_DELAY).timeout
+		round_number += 1
 
 
 func _advance_party() -> void:
+	if not boss_state.is_alive():
+		_end_run(false)
+		return
 	var next_party_index := current_party_index + 1
-	if boss_state.hp <= 0 or next_party_index >= party_rosters.size():
-		_return_to_main_menu()
+	if next_party_index >= party_rosters.size():
+		_end_run(true)
 		return
 	_start_party(next_party_index)
 
 
-func _return_to_main_menu() -> void:
+func _end_run(won: bool) -> void:
+	if game_state == GameState.COMPLETE:
+		return
 	_set_game_state(GameState.COMPLETE)
+	turn_status_label.text = "Every party fell!\nYou win" if won else "The boss was slain\nRun over"
+	await get_tree().create_timer(END_OF_RUN_DELAY).timeout
+	_return_to_main_menu()
+
+
+func _return_to_main_menu() -> void:
 	var error := get_tree().change_scene_to_file("res://scenes&scripts/menu/main_menu.tscn")
 	if error != OK:
 		push_error("Could not return to main menu: %s" % error_string(error))
@@ -172,13 +253,23 @@ func _set_game_state(next_state: GameState) -> void:
 	end_turn_button.disabled = game_state != GameState.PLAYER_TURN
 	match game_state:
 		GameState.PLAYER_TURN:
-			turn_status_label.text = "Party %d/%d\nPlayer turn" % [current_party_index + 1, party_rosters.size()]
+			_update_player_turn_status()
 		GameState.AUTO_RESOLUTION:
 			turn_status_label.text = "Party %d/%d\nResolving adventure..." % [current_party_index + 1, party_rosters.size()]
 		GameState.BOSS_FIGHT:
 			turn_status_label.text = "Party %d/%d\nBoss fight" % [current_party_index + 1, party_rosters.size()]
 		GameState.COMPLETE:
 			turn_status_label.text = "Run complete"
+			card_hand.clear_selection()
+
+
+func _update_player_turn_status() -> void:
+	turn_status_label.text = "Party %d/%d\nPlayer turn\nPlays left: %d/%d" % [
+		current_party_index + 1,
+		party_rosters.size(),
+		get_plays_left(),
+		cards_per_turn
+	]
 
 
 func _update_party_labels() -> void:
@@ -199,6 +290,16 @@ func _update_party_labels() -> void:
 			if adventurer_data != null:
 				names.append(adventurer_data.hero_name)
 		set_upcoming_party_names(slot_index, names)
+
+
+func _update_boss_bars() -> void:
+	boss_hp_bar.max_value = boss_state.max_hp
+	boss_hp_bar.value = boss_state.hp
+	boss_hp_label.text = "BOSS HP  %d/%d" % [boss_state.hp, boss_state.max_hp]
+
+	boss_shield_bar.max_value = boss_state.max_hp
+	boss_shield_bar.value = mini(boss_state.shield, boss_state.max_hp)
+	boss_shield_label.text = "SHIELD  %d" % boss_state.shield
 
 
 func _clear_room_layout() -> void:
@@ -234,6 +335,9 @@ func draw_cards(amount: int) -> void:
 
 
 func _play_selected_card(room_index: int) -> void:
+	if get_plays_left() <= 0:
+		turn_status_label.text = "No plays left\nEnd your turn"
+		return
 	var selected_card := card_hand.get_selected_card()
 	var result := room_board.try_play_card(selected_card, room_index, boss_state)
 	if not result.is_empty():
@@ -245,3 +349,5 @@ func _play_selected_card(room_index: int) -> void:
 		return
 	if played_card.card_type == CardData.CardType.BUFF:
 		card_hand.discard_card(played_card)
+	cards_played_this_turn += 1
+	_update_player_turn_status()

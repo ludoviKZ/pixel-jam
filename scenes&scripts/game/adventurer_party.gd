@@ -72,19 +72,36 @@ func get_status_lines() -> Array[String]:
 	return lines
 
 
+# Room timing: on-enter skills -> room effect -> on-exit skills.
+# Returns true if the room's card effect actually ran.
 func resolve_room(room, dungeon: Node) -> bool:
+	var room_cancelled := false
 	for adventurer in get_alive():
-		var skill_context := {
-			"adventurer": adventurer,
-			"room": room
-		}
+		var skill_context := _make_skill_context(adventurer, room)
 		AdventurerSkills.trigger(adventurer.data.on_enter_room_skill, skill_context)
 		if skill_context.get("cancel_room_damage", false):
-			return false
+			room_cancelled = true
+			break
 
-	var room_context := {
-		"dungeon": dungeon,
+	var resolved := false
+	if not room_cancelled:
+		var room_context := {
+			"dungeon": dungeon,
+			"party": self,
+			"room": room
+		}
+		resolved = CardEffects.execute(room.get("card_data"), room_context)
+
+	# Only heroes who survived the room get their after-room skill.
+	for adventurer in get_alive():
+		AdventurerSkills.trigger(adventurer.data.on_exit_room_skill, _make_skill_context(adventurer, room))
+	return resolved
+
+
+func _make_skill_context(adventurer: Adventurer, room) -> Dictionary:
+	return {
+		"adventurer": adventurer,
 		"party": self,
-		"room": room
+		"room": room,
+		"value": adventurer.data.skill_value
 	}
-	return CardEffects.execute(room.get("card_data"), room_context)

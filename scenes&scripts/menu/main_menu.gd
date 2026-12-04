@@ -4,8 +4,8 @@ const PANEL_COLOR := Color("#24213d")
 
 @onready var main_panel: PanelContainer = $MainPage/MainPanel
 @onready var start_button: Button = $MainPage/MainPanel/MainContent/StartButton
-@onready var options_button: Button = $MainPage/MainPanel/MainContent/ExitButton
-@onready var exit_button: Button = $MainPage/MainPanel/MainContent/OptionsButton
+@onready var options_button: Button = $MainPage/MainPanel/MainContent/OptionsButton
+@onready var exit_button: Button = $MainPage/MainPanel/MainContent/ExitButton
 
 
 func _ready() -> void:
