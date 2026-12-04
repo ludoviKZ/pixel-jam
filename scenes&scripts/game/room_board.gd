@@ -1,6 +1,9 @@
 extends Node2D
 class_name RoomBoard
 
+# Emitted when cards leave the board (a room was replaced) so they go to the discard pile
+signal cards_discarded(cards: Array[CardData])
+
 class RoomState extends RefCounted:
 	var card_data: CardData
 	var bonus_damage: int = 0
@@ -77,9 +80,17 @@ func try_play_card(card: CardData, room_index: int, boss: Object) -> String:
 		CardData.CardType.ROOM:
 			if room_index >= room_states.size():
 				return "Room cards go in the four adventure rooms"
-			if room_states[room_index].card_data != null:
-				return "That room already has a card"
-			room_states[room_index].card_data = card
+			# The dungeon persists between parties, so a built room can be replaced:
+			# the old room card and its modifiers go to the discard pile.
+			var old_room := room_states[room_index]
+			if old_room.card_data != null:
+				var replaced_cards: Array[CardData] = [old_room.card_data]
+				replaced_cards.append_array(old_room.applied_modifiers)
+				old_room.bonus_damage = 0
+				old_room.override_damage_type = -1
+				old_room.applied_modifiers.clear()
+				cards_discarded.emit(replaced_cards)
+			old_room.card_data = card
 		CardData.CardType.MODIFIER:
 			if room_index >= room_states.size():
 				return "Choose an adventure room for this modifier"
@@ -100,6 +111,8 @@ func try_play_card(card: CardData, room_index: int, boss: Object) -> String:
 	return ""
 
 
+# Empties every room. Not used during a run any more (the dungeon persists
+# between parties); kept for resets / future use.
 func clear_layout() -> Array[CardData]:
 	var discarded_cards: Array[CardData] = []
 	for room in room_states:

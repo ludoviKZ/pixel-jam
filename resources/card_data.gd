@@ -2,7 +2,7 @@ class_name CardData
 extends Resource
 
 enum CardType { BUFF, ROOM, MODIFIER }
-enum RoomType { TRAP, ENEMIES, TRESURE }
+enum RoomType { TRAP, ENEMIES, TREASURE }
 enum DamageType { FIS, ICE, FIRE, WATER, DARK }
 enum TargetPosition { FRONT, LAST, ALL }
 

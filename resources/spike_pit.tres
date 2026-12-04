@@ -6,8 +6,8 @@
 script = ExtResource("1_4xsfa")
 id = &"spike_pit"
 card_name = "Spike pit"
-damage = 3
-description = "Deals 2 damage to the front dventurer. 
+damage = 2
+description = "Deals 2 damage to the front adventurer. 
 +2 damage if they are a Knight."
 effect_id = &"spike_trap"
 effect_value = 2

@@ -8,3 +8,6 @@ id = &"sample_priest"
 hero_name = "Priest"
 hero_class = 3
 max_hp = 5
+ability_description = "After each room, heals 1 HP"
+on_exit_room_skill = &"heal_on_survive"
+skill_value = 1

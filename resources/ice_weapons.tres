@@ -4,12 +4,13 @@
 
 [resource]
 script = ExtResource("1_nxfkk")
-id = &"small_pile"
-card_name = "Small pile of gold"
-room_type = 2
-damage = 2
+id = &"ice_weapons"
+card_name = "Ice weapons"
+card_type = 2
+damage_type = 1
 modifier_target_room_type = 1
-description = "draw two cards at the end of the turn"
-effect_id = &"draw_eot"
-effect_value = 2
+description = "(targets enemy room)
++1 damage and the enemies deal ice damage"
+effect_id = &"mod_typed_damage"
+effect_value = 1
 metadata/_custom_type_script = "uid://blrbdwv03ww15"

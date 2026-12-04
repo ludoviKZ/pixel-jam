@@ -4,6 +4,27 @@
 [ext_resource type="Script" path="res://scenes&scripts/game/room_board.gd" id="2_room_board"]
 [ext_resource type="Script" path="res://scenes&scripts/game/card_hand.gd" id="3_card_hand"]
 
+[sub_resource type="StyleBoxFlat" id="BossBarBackground"]
+bg_color = Color(0.13, 0.11, 0.19, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="BossHPFill"]
+bg_color = Color(0.83, 0.28, 0.36, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="BossShieldFill"]
+bg_color = Color(0.31, 0.67, 0.85, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
 [node name="MainGame" type="Node2D" unique_id=1597120276]
 script = ExtResource("1_script")
 
@@ -349,3 +370,40 @@ offset_right = 1240.0
 offset_bottom = 674.0
 theme_override_colors/font_color = Color(0.956863, 0.945098, 1, 1)
 text = "END TURN"
+
+[node name="BossHPLabel" type="Label" parent="."]
+offset_left = 1000.0
+offset_top = 408.0
+offset_right = 1220.0
+offset_bottom = 426.0
+theme_override_colors/font_color = Color(0.93, 0.57, 0.62, 1)
+theme_override_font_sizes/font_size = 14
+text = "BOSS HP  25/25"
+
+[node name="BossHPBar" type="ProgressBar" parent="."]
+offset_left = 1000.0
+offset_top = 426.0
+offset_right = 1220.0
+offset_bottom = 440.0
+theme_override_styles/background = SubResource("BossBarBackground")
+theme_override_styles/fill = SubResource("BossHPFill")
+show_percentage = false
+value = 100.0
+
+[node name="BossShieldLabel" type="Label" parent="."]
+offset_left = 1000.0
+offset_top = 444.0
+offset_right = 1220.0
+offset_bottom = 462.0
+theme_override_colors/font_color = Color(0.58, 0.79, 0.91, 1)
+theme_override_font_sizes/font_size = 14
+text = "SHIELD  0"
+
+[node name="BossShieldBar" type="ProgressBar" parent="."]
+offset_left = 1000.0
+offset_top = 462.0
+offset_right = 1220.0
+offset_bottom = 476.0
+theme_override_styles/background = SubResource("BossBarBackground")
+theme_override_styles/fill = SubResource("BossShieldFill")
+show_percentage = false
