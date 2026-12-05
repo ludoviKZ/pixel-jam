@@ -71,10 +71,11 @@ func _process(_delta: float) -> void:
 		_update_visuals()
 
 
-func initialize() -> void:
+# Builds the draw pile from `deck` (the run's deck, see RunState.deck).
+func initialize(deck: Array[CardData]) -> void:
 	draw_pile.clear()
 	discard_pile.clear()
-	for card in starting_deck:
+	for card in deck:
 		if card == null:
 			push_warning("CardHand: Ignoring an empty card in the deck.")
 			continue

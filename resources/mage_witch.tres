@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="AdventurerData" format=3 uid="uid://du6wcep2o2xo3"]
+
+[ext_resource type="Script" uid="uid://b7uaqhl33wjml" path="res://resources/adventurer_data.gd" id="1_8cei5"]
+
+[resource]
+script = ExtResource("1_8cei5")
+hero_name = "Witch"
+hero_class = 2
+metadata/_custom_type_script = "uid://b7uaqhl33wjml"

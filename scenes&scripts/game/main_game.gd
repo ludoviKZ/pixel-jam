@@ -40,6 +40,10 @@ class BossState extends RefCounted:
 
 
 const ADVENTURER_PARTY_SCENE: PackedScene = preload("res://scenes&scripts/game/adventurer_party.tscn")
+# Loaded at runtime (not preloaded) because the shop scene also loads this scene
+const SHOP_SCENE_PATH: String = "res://scenes&scripts/shop/shop.tscn"
+# TODO: placeholder until the points system is decided
+const PLACEHOLDER_POINTS_PER_PARTY: int = 5
 const RESOLUTION_STEP_DELAY: float = 1.5
 const BOSS_ROUND_DELAY: float = 1.0
 const END_OF_RUN_DELAY: float = 2.5
@@ -82,8 +86,10 @@ var cards_played_this_turn: int = 0
 
 
 func _ready() -> void:
+	# The deck carries over between runs; the starting deck is only used for a new game
+	RunState.ensure_deck(card_hand.starting_deck)
 	room_board.initialize()
-	card_hand.initialize()
+	card_hand.initialize(RunState.deck)
 	end_turn_button.pressed.connect(_end_player_turn)
 	room_board.cards_discarded.connect(card_hand.discard_cards)
 	boss_state.changed.connect(_update_boss_bars)
@@ -223,6 +229,7 @@ func boss_fight() -> void:
 
 
 func _advance_party() -> void:
+	_award_points()
 	if not boss_state.is_alive():
 		_end_run(false)
 		return
@@ -233,13 +240,29 @@ func _advance_party() -> void:
 	_start_party(next_party_index)
 
 
+func _award_points() -> void:
+	# TODO: points system to be decided (e.g. soul_value of the heroes killed).
+	RunState.add_points(PLACEHOLDER_POINTS_PER_PARTY)
+
+
 func _end_run(won: bool) -> void:
 	if game_state == GameState.COMPLETE:
 		return
 	_set_game_state(GameState.COMPLETE)
 	turn_status_label.text = "Every party fell!\nYou win" if won else "The boss was slain\nRun over"
 	await get_tree().create_timer(END_OF_RUN_DELAY).timeout
-	_return_to_main_menu()
+	_go_to_shop()
+
+
+func _go_to_shop() -> void:
+	var shop_scene := load(SHOP_SCENE_PATH) as PackedScene
+	if shop_scene == null:
+		push_error("MainGame: Could not load the shop scene at %s." % SHOP_SCENE_PATH)
+		_return_to_main_menu()
+		return
+	var error := get_tree().change_scene_to_packed(shop_scene)
+	if error != OK:
+		push_error("Could not open the shop: %s" % error_string(error))
 
 
 func _return_to_main_menu() -> void:

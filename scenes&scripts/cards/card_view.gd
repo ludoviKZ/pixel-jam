@@ -20,6 +20,8 @@ var move_tween: Tween
 
 
 func _ready() -> void:
+	# The project theme uses DungeonFont everywhere; descriptions keep Godot's default font
+	description_label.add_theme_font_override("font", ThemeDB.get_default_theme().default_font)
 	_refresh_card()
 	set_interaction_state(is_hovered, is_selected)
 

@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://kdwbxxvnpark"]
 
 [ext_resource type="Script" uid="uid://mwxrrslkwqse" path="res://scenes&scripts/game/main_game.gd" id="1_script"]
-[ext_resource type="Script" path="res://scenes&scripts/game/room_board.gd" id="2_room_board"]
-[ext_resource type="Script" path="res://scenes&scripts/game/card_hand.gd" id="3_card_hand"]
+[ext_resource type="Script" uid="uid://f3yvdt3uc3xr" path="res://scenes&scripts/game/room_board.gd" id="2_room_board"]
+[ext_resource type="Script" uid="uid://dcfc2diab72bf" path="res://scenes&scripts/game/card_hand.gd" id="3_card_hand"]
 
 [sub_resource type="StyleBoxFlat" id="BossBarBackground"]
 bg_color = Color(0.13, 0.11, 0.19, 1)
@@ -292,10 +292,10 @@ offset_bottom = 698.0
 color = Color(0.13, 0.11, 0.19, 1)
 
 [node name="HandSlot1Label" type="Label" parent="DeckAndHand" unique_id=204010577]
-offset_left = 280.0
-offset_top = 520.0
-offset_right = 390.0
-offset_bottom = 688.0
+offset_left = 277.0
+offset_top = 514.0
+offset_right = 387.0
+offset_bottom = 682.0
 theme_override_colors/font_color = Color(0.74, 0.71, 0.82, 1)
 text = "CARD"
 horizontal_alignment = 1
@@ -371,7 +371,7 @@ offset_bottom = 674.0
 theme_override_colors/font_color = Color(0.956863, 0.945098, 1, 1)
 text = "END TURN"
 
-[node name="BossHPLabel" type="Label" parent="."]
+[node name="BossHPLabel" type="Label" parent="." unique_id=524015410]
 offset_left = 1000.0
 offset_top = 408.0
 offset_right = 1220.0
@@ -380,17 +380,17 @@ theme_override_colors/font_color = Color(0.93, 0.57, 0.62, 1)
 theme_override_font_sizes/font_size = 14
 text = "BOSS HP  25/25"
 
-[node name="BossHPBar" type="ProgressBar" parent="."]
+[node name="BossHPBar" type="ProgressBar" parent="." unique_id=1572840412]
 offset_left = 1000.0
 offset_top = 426.0
 offset_right = 1220.0
 offset_bottom = 440.0
 theme_override_styles/background = SubResource("BossBarBackground")
 theme_override_styles/fill = SubResource("BossHPFill")
-show_percentage = false
 value = 100.0
+show_percentage = false
 
-[node name="BossShieldLabel" type="Label" parent="."]
+[node name="BossShieldLabel" type="Label" parent="." unique_id=2144091538]
 offset_left = 1000.0
 offset_top = 444.0
 offset_right = 1220.0
@@ -399,7 +399,7 @@ theme_override_colors/font_color = Color(0.58, 0.79, 0.91, 1)
 theme_override_font_sizes/font_size = 14
 text = "SHIELD  0"
 
-[node name="BossShieldBar" type="ProgressBar" parent="."]
+[node name="BossShieldBar" type="ProgressBar" parent="." unique_id=713820727]
 offset_left = 1000.0
 offset_top = 462.0
 offset_right = 1220.0

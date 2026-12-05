@@ -14,6 +14,8 @@ enum TargetPosition { FRONT, LAST, ALL }
 @export var damage_type: DamageType = DamageType.FIS
 @export var base_target: TargetPosition = TargetPosition.FRONT
 @export var damage: int = 1
+## Price in the boss shop
+@export var cost: int = 3
 
 # For MODIFIER cards: which room_type this modifier is allowed to attach to
 @export var modifier_target_room_type: RoomType = RoomType.TRAP
