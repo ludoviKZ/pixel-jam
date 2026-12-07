@@ -1,0 +1,165 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes&scripts/tutorial/tutorial.gd" id="1_tutorial"]
+
+[node name="Tutorial" type="Control"]
+z_index = 100
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tutorial")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.04, 0.09, 0.8)
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 24.0
+offset_right = 1220.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(1, 0.21960784, 0.24705882, 1)
+theme_override_font_sizes/font_size = 40
+text = "How To Play"
+horizontal_alignment = 1
+
+[node name="tutorial_thing" type="Control" parent="."]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 100.0
+offset_right = 600.0
+offset_bottom = 260.0
+
+[node name="Label" type="Label" parent="tutorial_thing"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.956863, 0.945098, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "The Goal
+You are the dungeon boss. Parties of adventurers raid your dungeon one after another. Build rooms to wear them down before they reach you. If the boss dies, the run is over."
+autowrap_mode = 3
+
+[node name="tutorial_thing2" type="Control" parent="."]
+layout_mode = 0
+offset_left = 680.0
+offset_top = 100.0
+offset_right = 1220.0
+offset_bottom = 260.0
+
+[node name="Label" type="Label" parent="tutorial_thing2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.956863, 0.945098, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "Your Turn
+Each turn your hand refills to 6 cards and you can play up to 4. Click a card, then click a room to play it. Press End Turn when you are done."
+autowrap_mode = 3
+
+[node name="tutorial_thing3" type="Control" parent="."]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 280.0
+offset_right = 600.0
+offset_bottom = 440.0
+
+[node name="Label" type="Label" parent="tutorial_thing3"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.956863, 0.945098, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "The Cards
+Red room cards go in the four adventure rooms.
+Purple modifier cards upgrade a room of the right type.
+Green buff cards go on the boss room."
+autowrap_mode = 3
+
+[node name="tutorial_thing4" type="Control" parent="."]
+layout_mode = 0
+offset_left = 680.0
+offset_top = 280.0
+offset_right = 1220.0
+offset_bottom = 440.0
+
+[node name="Label" type="Label" parent="tutorial_thing4"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.956863, 0.945098, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "The Raid
+After your turn the party walks through the rooms from left to right. Survivors fight the boss. Some heroes have abilities: the Rogue disarms the first trap, the Priest heals after each room."
+autowrap_mode = 3
+
+[node name="tutorial_thing5" type="Control" parent="."]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 460.0
+offset_right = 600.0
+offset_bottom = 620.0
+
+[node name="Label" type="Label" parent="tutorial_thing5"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.956863, 0.945098, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "Plan Ahead
+Your dungeon stays built between parties, so build for the next party too. Playing a room on a built room replaces it. Hover a built room to see what it does."
+autowrap_mode = 3
+
+[node name="tutorial_thing6" type="Control" parent="."]
+layout_mode = 0
+offset_left = 680.0
+offset_top = 460.0
+offset_right = 1220.0
+offset_bottom = 620.0
+
+[node name="Label" type="Label" parent="tutorial_thing6"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.956863, 0.945098, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "The Shop
+After a run you can spend cash in the boss shop. Your deck holds up to 20 cards: when it is full, buying a card means swapping one out."
+autowrap_mode = 3
+
+[node name="CloseButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1010.0
+offset_top = 620.0
+offset_right = 1240.0
+offset_bottom = 690.0
+theme_override_colors/font_color = Color(0.956863, 0.945098, 1, 1)
+theme_override_font_sizes/font_size = 26
+text = "Close"

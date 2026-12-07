@@ -7,17 +7,21 @@ const CARD_VIEW_SCENE: PackedScene = preload("res://scenes&scripts/cards/card_vi
 const BASE_HAND_SIZE: int = 6
 const MAX_HAND_SIZE: int = 8
 const HAND_CARD_SIZE := Vector2(220, 320)
-const HAND_CARD_SCALE := Vector2(0.48, 0.48)
-const HAND_CARD_STEP := 135.0
+const HAND_CARD_SCALE := Vector2(0.72, 0.72)
+# Hovered card grows to almost full size so its description can be read
+const HAND_HOVER_SCALE := Vector2(0.95, 0.95)
+const HAND_CARD_STEP := 172.0
+# Empty slot placeholders are this much bigger than a card on each side
+const HAND_SLOT_MARGIN := 4.0
 # Width the hand is laid out in. Uses the project's base resolution instead of the
 # live viewport so the hand stays lined up with the rest of the fixed-position UI
 # when the window is stretched wider (stretch aspect = expand).
 const LAYOUT_WIDTH := 1280.0
 # Horizontal space the hand may use when it holds more than BASE_HAND_SIZE cards
-# (between the deck panel and the end-turn button); cards squeeze closer together.
-const HAND_AREA_LEFT := 230.0
-const HAND_AREA_RIGHT := 1070.0
-const HAND_CARD_TOP := 520.0
+# (from the left edge to the end-turn button); cards squeeze closer together.
+const HAND_AREA_LEFT := 24.0
+const HAND_AREA_RIGHT := 1106.0
+const HAND_CARD_TOP := 482.0
 
 @export var starting_deck: Array[CardData] = [
 	preload("res://resources/spike_pit.tres"),
@@ -59,22 +63,17 @@ var hovered_index: int = -1
 
 
 func _process(_delta: float) -> void:
-	var mouse_position := get_global_mouse_position()
-	var next_hovered_index := -1
-	for index in range(card_views.size() - 1, -1, -1):
-		if Rect2(Vector2.ZERO, HAND_CARD_SIZE).has_point(card_views[index].to_local(mouse_position)):
-			next_hovered_index = index
-			break
-
+	var next_hovered_index := _card_index_at(get_global_mouse_position())
 	if next_hovered_index != hovered_index:
 		hovered_index = next_hovered_index
 		_update_visuals()
 
 
-func initialize() -> void:
+# Builds the draw pile from `deck` (the run's deck, see RunState.deck).
+func initialize(deck: Array[CardData]) -> void:
 	draw_pile.clear()
 	discard_pile.clear()
-	for card in starting_deck:
+	for card in deck:
 		if card == null:
 			push_warning("CardHand: Ignoring an empty card in the deck.")
 			continue
@@ -127,7 +126,7 @@ func set_deck_count(count: int) -> void:
 	if count < 0:
 		push_warning("CardHand: Deck count cannot be negative.")
 		return
-	deck_count_label.text = "%d cards" % count
+	deck_count_label.text = "%d Cards" % count
 
 
 func discard_card(card: CardData) -> void:
@@ -168,12 +167,26 @@ func consume_selected_card() -> CardData:
 
 
 func select_card_at(global_position: Vector2) -> bool:
+	var index := _card_index_at(global_position)
+	if index < 0:
+		return false
+	selected_index = -1 if selected_index == index else index
+	_update_visuals()
+	return true
+
+
+# The enlarged hovered card covers its neighbours, so it is checked first.
+func _card_index_at(global_position: Vector2) -> int:
+	if hovered_index >= 0 and hovered_index < card_views.size() and _is_over_card(hovered_index, global_position):
+		return hovered_index
 	for index in range(card_views.size() - 1, -1, -1):
-		if Rect2(Vector2.ZERO, HAND_CARD_SIZE).has_point(card_views[index].to_local(global_position)):
-			selected_index = -1 if selected_index == index else index
-			_update_visuals()
-			return true
-	return false
+		if _is_over_card(index, global_position):
+			return index
+	return -1
+
+
+func _is_over_card(index: int, global_position: Vector2) -> bool:
+	return Rect2(Vector2.ZERO, HAND_CARD_SIZE).has_point(card_views[index].to_local(global_position))
 
 
 func _refresh_cards() -> void:
@@ -199,14 +212,17 @@ func _update_visuals() -> void:
 		return
 
 	# The 6 placeholder slots sit at fixed positions; cards fill them from the left.
-	var card_width := HAND_CARD_SIZE.x * HAND_CARD_SCALE.x
-	var slots_width := card_width + HAND_CARD_STEP * float(BASE_HAND_SIZE - 1)
-	var first_slot_x := (LAYOUT_WIDTH - slots_width) * 0.5
+	var card_size := HAND_CARD_SIZE * HAND_CARD_SCALE
+	var slots_width := card_size.x + HAND_CARD_STEP * float(BASE_HAND_SIZE - 1)
+	var first_slot_x := HAND_AREA_LEFT + (HAND_AREA_RIGHT - HAND_AREA_LEFT - slots_width) * 0.5
+	var slot_size := card_size + Vector2.ONE * HAND_SLOT_MARGIN * 2.0
 
 	for index in range(hand_slots.size()):
-		var slot_position := Vector2(first_slot_x + HAND_CARD_STEP * float(index) - 12, 510)
+		var slot_position := Vector2(first_slot_x + HAND_CARD_STEP * float(index), HAND_CARD_TOP) - Vector2.ONE * HAND_SLOT_MARGIN
 		hand_slots[index].position = slot_position
+		hand_slots[index].size = slot_size
 		hand_slot_labels[index].position = slot_position + Vector2(10, 10)
+		hand_slot_labels[index].size = slot_size - Vector2(20, 20)
 		var slot_filled := index < hand_cards.size()
 		hand_slots[index].visible = not slot_filled
 		hand_slot_labels[index].visible = not slot_filled
@@ -216,7 +232,7 @@ func _update_visuals() -> void:
 	var step := HAND_CARD_STEP
 	var first_card_x := first_slot_x
 	if card_count > BASE_HAND_SIZE:
-		step = (HAND_AREA_RIGHT - HAND_AREA_LEFT - card_width) / float(card_count - 1)
+		step = (HAND_AREA_RIGHT - HAND_AREA_LEFT - card_size.x) / float(card_count - 1)
 		first_card_x = HAND_AREA_LEFT
 
 	for index in range(card_count):
@@ -225,12 +241,20 @@ func _update_visuals() -> void:
 		var is_hovered := index == hovered_index
 		var is_selected := index == selected_index
 		card_view.set_interaction_state(is_hovered, is_selected)
-		var card_x := first_card_x + step * float(index)
-		var offset_y := -16.0 if is_selected else (-10.0 if is_hovered else 0.0)
-		card_view.move_to(Vector2(card_x, HAND_CARD_TOP + offset_y))
-		card_view.scale = HAND_CARD_SCALE * (1.05 if is_hovered else 1.0)
-		# Hovered/selected card draws above its neighbours when cards overlap
-		card_view.z_index = 1 if (is_hovered or is_selected) else 0
+
+		var card_position := Vector2(first_card_x + step * float(index), HAND_CARD_TOP)
+		var card_scale := HAND_CARD_SCALE
+		if is_hovered:
+			# Grow from the bottom centre so the card rises out of the hand
+			card_scale = HAND_HOVER_SCALE
+			var hover_size := HAND_CARD_SIZE * HAND_HOVER_SCALE
+			card_position += Vector2((card_size.x - hover_size.x) * 0.5, card_size.y - hover_size.y - 8.0)
+		elif is_selected:
+			card_position.y -= 16.0
+		card_view.move_to(card_position)
+		card_view.scale = card_scale
+		# Hovered/selected card draws above its neighbours
+		card_view.z_index = 2 if is_hovered else (1 if is_selected else 0)
 
 
 func _make_card_view(card_data: CardData) -> CardView:

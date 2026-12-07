@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AdventurerData" format=3 uid="uid://u5wkh8djcfqb"]
+
+[ext_resource type="Script" uid="uid://b7uaqhl33wjml" path="res://resources/adventurer_data.gd" id="1_pry8c"]
+[ext_resource type="Texture2D" uid="uid://b8c30lnejk37" path="res://assets/rogues/rogues.png" id="2_xnsno"]
+
+[resource]
+script = ExtResource("1_pry8c")
+id = &"ice_mage"
+hero_name = "Ice Mage"
+hero_class = 2
+sprite_sheet = ExtResource("2_xnsno")
+hframes = 7
+vframes = 7
+frame = 28
+max_hp = 3
+attack = 3
+ability_description = "protects the pary from ice damage"
+protects_party_from = 1
+metadata/_custom_type_script = "uid://b7uaqhl33wjml"

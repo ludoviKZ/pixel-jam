@@ -104,13 +104,13 @@ theme_override_constants/separation = 14
 layout_mode = 2
 theme_override_colors/font_color = Color(0.447059, 0.839216, 0.788235, 1)
 theme_override_font_sizes/font_size = 30
-text = "OPTIONS"
+text = "Options"
 horizontal_alignment = 1
 
 [node name="VolumeTitle" type="Label" parent="OptionsPage/OptionsPanel/Margins/OptionsContent" unique_id=151026102]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.956863, 0.945098, 1, 1)
-text = "MASTER VOLUME"
+text = "Master Volume"
 
 [node name="VolumeSlider" type="HSlider" parent="OptionsPage/OptionsPanel/Margins/OptionsContent" unique_id=621321086]
 custom_minimum_size = Vector2(0, 28)
@@ -130,4 +130,4 @@ theme_override_styles/normal = SubResource("ButtonNormal")
 theme_override_styles/hover = SubResource("ButtonHover")
 theme_override_styles/pressed = SubResource("ButtonPressed")
 theme_override_styles/focus = SubResource("ButtonFocus")
-text = "BACK"
+text = "Back"

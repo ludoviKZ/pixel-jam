@@ -1,41 +1,33 @@
 extends Control
 
-const PANEL_COLOR := Color("#24213d")
+const MAIN_GAME_SCENE_PATH: String = "res://scenes&scripts/game/main_game.tscn"
+const OPTIONS_SCENE_PATH: String = "res://scenes&scripts/menu/options_menu.tscn"
+const TUTORIAL_SCENE: PackedScene = preload("res://scenes&scripts/tutorial/tutorial.tscn")
 
-@onready var main_panel: PanelContainer = $MainPage/MainPanel
-@onready var start_button: Button = $MainPage/MainPanel/MainContent/StartButton
-@onready var options_button: Button = $MainPage/MainPanel/MainContent/OptionsButton
-@onready var exit_button: Button = $MainPage/MainPanel/MainContent/ExitButton
+@onready var start_button: Button = $StartButton
+@onready var options_button: Button = $OptionsButton
+@onready var exit_button: Button = $ExitButton
+@onready var tutorial_button: Button = $TutorialButton
 
 
 func _ready() -> void:
-	_style_panel(main_panel)
-
 	start_button.pressed.connect(_on_start_pressed)
-	options_button.pressed.connect(_show_options)
-	exit_button.pressed.connect(_on_exit_pressed)
+	options_button.pressed.connect(_change_scene.bind(OPTIONS_SCENE_PATH))
+	exit_button.pressed.connect(get_tree().quit)
+	tutorial_button.pressed.connect(_open_tutorial)
 
 
-func _style_panel(panel: PanelContainer) -> void:
-	var style := StyleBoxFlat.new()
-	style.bg_color = PANEL_COLOR
-	style.border_color = Color("#393454")
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(10)
-	panel.add_theme_stylebox_override("panel", style)
-
-
-func _show_options() -> void:
-	var error := get_tree().change_scene_to_file("res://scenes&scripts/menu/options_menu.tscn")
-	if error != OK:
-		push_error("Could not open options menu: %s" % error_string(error))
+func _open_tutorial() -> void:
+	add_child(TUTORIAL_SCENE.instantiate())
 
 
 func _on_start_pressed() -> void:
-	var error := get_tree().change_scene_to_file("res://scenes&scripts/game/main_game.tscn")
+	RunState.reset()
+	Soundlibrary.play_sfx(Soundlibrary.SFX_TRANSITION)
+	_change_scene(MAIN_GAME_SCENE_PATH)
+
+
+func _change_scene(path: String) -> void:
+	var error := get_tree().change_scene_to_file(path)
 	if error != OK:
-		push_error("Could not start the game: %s" % error_string(error))
-
-
-func _on_exit_pressed() -> void:
-	get_tree().quit()
+		push_error("MainMenu: Could not open %s: %s" % [path, error_string(error)])

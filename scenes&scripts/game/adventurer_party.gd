@@ -65,6 +65,14 @@ func get_first_with_class(target_class: AdventurerData.HeroClass) -> Adventurer:
 	return null
 
 
+# True if a living member protects the party from this damage type
+func is_protected_from(damage_type: int) -> bool:
+	for adventurer in get_alive():
+		if adventurer.data.protects_party_from == damage_type:
+			return true
+	return false
+
+
 func get_status_lines() -> Array[String]:
 	var lines: Array[String] = []
 	for adventurer in adventurers:
@@ -72,8 +80,6 @@ func get_status_lines() -> Array[String]:
 	return lines
 
 
-# Room timing: on-enter skills -> room effect -> on-exit skills.
-# Returns true if the room's card effect actually ran.
 func resolve_room(room, dungeon: Node) -> bool:
 	var room_cancelled := false
 	for adventurer in get_alive():
@@ -92,7 +98,6 @@ func resolve_room(room, dungeon: Node) -> bool:
 		}
 		resolved = CardEffects.execute(room.get("card_data"), room_context)
 
-	# Only heroes who survived the room get their after-room skill.
 	for adventurer in get_alive():
 		AdventurerSkills.trigger(adventurer.data.on_exit_room_skill, _make_skill_context(adventurer, room))
 	return resolved

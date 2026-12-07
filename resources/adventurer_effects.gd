@@ -15,7 +15,6 @@ static func trigger(skill_id: StringName, context: Dictionary) -> void:
 static func disarm_first_trap(ctx: Dictionary) -> void:
 	var hero = ctx.get("adventurer")
 	var room = ctx.get("room")
-	
 	if not hero.has_used_ability and room.card_data.room_type == CardData.RoomType.TRAP:
 		hero.has_used_ability = true
 		ctx["cancel_room_damage"] = true
@@ -24,6 +23,5 @@ static func disarm_first_trap(ctx: Dictionary) -> void:
 static func heal_on_survive(ctx: Dictionary) -> void:
 	var hero = ctx.get("adventurer")
 	var heal_amount: int = ctx.get("value", 1)
-	
 	if hero.hp > 0:
 		hero.heal(heal_amount)

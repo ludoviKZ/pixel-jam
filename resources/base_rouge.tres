@@ -1,12 +1,17 @@
 [gd_resource type="Resource" script_class="AdventurerData" format=3 uid="uid://cq7woal8mjl8n"]
 
 [ext_resource type="Script" uid="uid://b7uaqhl33wjml" path="res://resources/adventurer_data.gd" id="1_s6smg"]
+[ext_resource type="Texture2D" uid="uid://b8c30lnejk37" path="res://assets/rogues/rogues.png" id="2_sheet"]
 
 [resource]
 script = ExtResource("1_s6smg")
 id = &"Rouge_base"
 hero_name = "Rogue"
 hero_class = 1
+sprite_sheet = ExtResource("2_sheet")
+hframes = 7
+vframes = 7
+frame = 3
 max_hp = 5
 ability_description = "negate the first trap room the party runs into"
 on_enter_room_skill = &"disarm_first_trap"

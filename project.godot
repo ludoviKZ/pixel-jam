@@ -25,6 +25,7 @@ AudioMaster="*uid://b40hit4sm233t"
 SceneLoader="*uid://cpehcs7n5c62p"
 Soundlibrary="*uid://c11hljebcnbwc"
 CrtFilter="*uid://cvhak4dugwpxc"
+RunState="*res://scenes&scripts/run/run_state.gd"
 
 [display]
 
@@ -36,6 +37,10 @@ window/stretch/aspect="expand"
 [dotnet]
 
 project/assembly_name="pixel jam"
+
+[gui]
+
+theme/custom="res://ui_theme.tres"
 
 [physics]
 

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AdventurerData" format=3 uid="uid://c51c5xx7sxjfv"]
+
+[ext_resource type="Script" uid="uid://b7uaqhl33wjml" path="res://resources/adventurer_data.gd" id="1_0dtf3"]
+[ext_resource type="Texture2D" uid="uid://b8c30lnejk37" path="res://assets/rogues/rogues.png" id="2_6ehls"]
+
+[resource]
+script = ExtResource("1_0dtf3")
+id = &"fire_mage"
+hero_name = "Fire Mage"
+hero_class = 2
+sprite_sheet = ExtResource("2_6ehls")
+hframes = 7
+vframes = 7
+frame = 27
+max_hp = 3
+attack = 3
+ability_description = "protects the pary from fire damage"
+protects_party_from = 2
+metadata/_custom_type_script = "uid://b7uaqhl33wjml"

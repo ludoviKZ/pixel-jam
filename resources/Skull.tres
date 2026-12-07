@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://evql3p1hddrw"]
+
+[ext_resource type="Script" uid="uid://blrbdwv03ww15" path="res://resources/card_data.gd" id="1_r5blh"]
+
+[resource]
+script = ExtResource("1_r5blh")
+id = &"skull"
+card_name = "Skull"
+room_type = 1
+damage = 3
+description = "if the last hero is a mage, deal it 5 damage, otherwise deal 3 to the front hero"
+effect_id = &"skull"
+effect_value = 2
+metadata/_custom_type_script = "uid://blrbdwv03ww15"

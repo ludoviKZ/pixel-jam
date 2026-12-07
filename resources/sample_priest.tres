@@ -1,12 +1,17 @@
-[gd_resource type="Resource" script_class="AdventurerData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AdventurerData" load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://resources/adventurer_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://b8c30lnejk37" path="res://assets/rogues/rogues.png" id="2_sheet"]
 
 [resource]
 script = ExtResource("1")
 id = &"sample_priest"
 hero_name = "Priest"
 hero_class = 3
+sprite_sheet = ExtResource("2_sheet")
+hframes = 7
+vframes = 7
+frame = 15
 max_hp = 5
 ability_description = "After each room, heals 1 HP"
 on_exit_room_skill = &"heal_on_survive"
