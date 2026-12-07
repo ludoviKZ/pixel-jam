@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AdventurerData" format=3 uid="uid://cksxc1yyb16rc"]
+
+[ext_resource type="Script" uid="uid://b7uaqhl33wjml" path="res://resources/adventurer_data.gd" id="1_hfmvm"]
+[ext_resource type="Texture2D" uid="uid://b8c30lnejk37" path="res://assets/rogues/rogues.png" id="2_a6b3j"]
+
+[resource]
+script = ExtResource("1_hfmvm")
+id = &"light_priest"
+hero_name = "Light_priest"
+hero_class = 3
+sprite_sheet = ExtResource("2_a6b3j")
+hframes = 7
+vframes = 7
+frame = 17
+ability_description = "protects the party from dark damage"
+protects_party_from = 4
+metadata/_custom_type_script = "uid://b7uaqhl33wjml"

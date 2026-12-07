@@ -35,22 +35,38 @@ var music_stream_player : AudioStreamPlayer
 var blend_audio_bus : StringName
 var blend_audio_bus_idx : int
 
+# Fades are done on linear volume (what the ear hears) instead of decibels,
+# otherwise the old track vanishes almost instantly and the new one pops in at the end.
 func fade_out(duration : float = 0.0) -> Tween:
-	if is_zero_approx(duration): return
+	if is_zero_approx(duration): return null
 	music_stream_player.bus = audio_bus
+	var stream_player := music_stream_player
 	var tween = create_tween()
-	tween.tween_property(music_stream_player, "volume_db", MINIMUM_VOLUME_DB, duration)
+	tween.tween_method(_set_player_linear_volume.bind(stream_player),
+		db_to_linear(stream_player.volume_db), 0.0, duration
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	return tween
+
+func _linear_to_volume_db(linear : float) -> float:
+	return maxf(linear_to_db(maxf(linear, 0.0)), MINIMUM_VOLUME_DB)
+
+func _set_player_linear_volume(linear : float, stream_player : AudioStreamPlayer) -> void:
+	if is_instance_valid(stream_player):
+		stream_player.volume_db = _linear_to_volume_db(linear)
+
+func _set_sub_audio_linear_volume(linear : float) -> void:
+	_set_sub_audio_volume_db(_linear_to_volume_db(linear))
 
 func _set_sub_audio_volume_db(sub_volume_db : float) -> void:
 	AudioServer.set_bus_volume_db(blend_audio_bus_idx, sub_volume_db)
 
 func fade_in(duration : float = 0.0) -> Tween:
-	if is_zero_approx(duration): return
+	if is_zero_approx(duration): return null
 	music_stream_player.bus = blend_audio_bus
 	AudioServer.set_bus_volume_db(blend_audio_bus_idx, MINIMUM_VOLUME_DB)
 	var tween = create_tween()
-	tween.tween_method(_set_sub_audio_volume_db, MINIMUM_VOLUME_DB, 0, duration)
+	tween.tween_method(_set_sub_audio_linear_volume, 0.0, 1.0, duration
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	return tween
 
 func blend_to(target_volume_db : float, duration : float = 0.0) -> Tween:

@@ -113,7 +113,9 @@ func spike_trap(ctx: Dictionary) -> void:
 		damage += bonus
 	front.take_damage(damage, _room_damage_type(ctx))
 
-func goblin(ctx: Dictionary) -> void:
+# Hits the front hero, but if the last hero is of `hero_class` it hits that one
+# instead for +value damage (Goblin targets priests, Skull targets mages).
+static func _hit_last_if_class(ctx: Dictionary, hero_class: AdventurerData.HeroClass) -> void:
 	var party = ctx.get("party")
 	var card: CardData = ctx.get("card")
 	var bonus: int = ctx.get("value", 2)
@@ -122,13 +124,19 @@ func goblin(ctx: Dictionary) -> void:
 	var target = party.get_front()
 	var last = party.get_last()
 	var damage := _room_damage(card, ctx.get("room"))
-	if last and last.data.hero_class == AdventurerData.HeroClass.PRIEST:
+	if last and last.data.hero_class == hero_class:
 		target = last
 		damage += bonus
 		ctx["target_mode"] = CardData.TargetPosition.LAST
 	if target == null:
 		return
 	target.take_damage(damage, _room_damage_type(ctx))
+
+func goblin(ctx: Dictionary) -> void:
+	_hit_last_if_class(ctx, AdventurerData.HeroClass.PRIEST)
+
+func skull(ctx: Dictionary) -> void:
+	_hit_last_if_class(ctx, AdventurerData.HeroClass.MAGE)
 
 func draw_eot(ctx: Dictionary) -> void:
 	var dungeon = ctx.get("dungeon")
@@ -168,3 +176,10 @@ static func mod_typed_damage(ctx: Dictionary) -> void:
 		target_room.bonus_damage += ctx.get("value", 1)
 		target_room.override_damage_type = card.damage_type
 		target_room.applied_modifiers.append(card)
+
+# Ice / water versions of fire_mod: +value damage and the trap deals the card's element
+static func ice_mod(ctx: Dictionary) -> void:
+	mod_typed_damage(ctx)
+
+static func whater_mod(ctx: Dictionary) -> void:
+	mod_typed_damage(ctx)

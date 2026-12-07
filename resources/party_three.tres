@@ -1,10 +1,10 @@
-[gd_resource type="Resource" script_class="PartyData" load_steps=6 format=3]
+[gd_resource type="Resource" script_class="PartyData" format=3 uid="uid://dw4sd38fwx7rc"]
 
-[ext_resource type="Script" path="res://resources/party_data.gd" id="1_party"]
+[ext_resource type="Script" uid="uid://8j0e2h24drw8" path="res://resources/party_data.gd" id="1_party"]
 [ext_resource type="Resource" path="res://resources/sample_priest.tres" id="2_priest"]
-[ext_resource type="Resource" path="res://resources/sample_mage.tres" id="3_mage"]
-[ext_resource type="Resource" path="res://resources/base_rouge.tres" id="4_rogue"]
-[ext_resource type="Script" path="res://resources/adventurer_data.gd" id="5_adventurer"]
+[ext_resource type="Resource" uid="uid://cm0t11f21qpqi" path="res://resources/sample_mage.tres" id="3_mage"]
+[ext_resource type="Resource" uid="uid://cq7woal8mjl8n" path="res://resources/base_rouge.tres" id="4_rogue"]
+[ext_resource type="Script" uid="uid://b7uaqhl33wjml" path="res://resources/adventurer_data.gd" id="5_adventurer"]
 
 [resource]
 script = ExtResource("1_party")

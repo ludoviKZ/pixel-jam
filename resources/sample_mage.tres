@@ -1,10 +1,14 @@
-[gd_resource type="Resource" script_class="AdventurerData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AdventurerData" format=3 uid="uid://cm0t11f21qpqi"]
 
-[ext_resource type="Script" path="res://resources/adventurer_data.gd" id="1"]
+[ext_resource type="Script" uid="uid://b7uaqhl33wjml" path="res://resources/adventurer_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://b8c30lnejk37" path="res://assets/rogues/rogues.png" id="2_sheet"]
 
 [resource]
 script = ExtResource("1")
 id = &"sample_mage"
 hero_name = "Mage"
 hero_class = 2
-max_hp = 4
+sprite_sheet = ExtResource("2_sheet")
+hframes = 7
+vframes = 7
+frame = 29

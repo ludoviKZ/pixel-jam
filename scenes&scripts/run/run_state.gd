@@ -2,7 +2,7 @@ extends Node
 signal points_changed(points: int)
 signal deck_changed
 
-const MAX_DECK_SIZE: int = 10
+const MAX_DECK_SIZE: int = 20
 
 var deck: Array[CardData] = []
 var points: int = 0

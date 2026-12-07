@@ -13,8 +13,15 @@ func setup(adventurer_data: AdventurerData) -> void:
 
 
 func take_damage(amount: int, damage_type: int = CardData.DamageType.FIS) -> void:
+	# e.g. a living Fire Mage blocks all fire damage to the party
+	var party := get_parent() as AdventurerParty
+	if party != null and party.is_protected_from(damage_type):
+		return
 	var applied_damage := maxi(amount, 0)
+	var was_alive := is_alive()
 	hp = maxi(0, hp - applied_damage)
+	if was_alive and not is_alive():
+		Soundlibrary.play_sfx(Soundlibrary.SFX_HERO_DIES)
 	AdventurerSkills.trigger(data.on_take_damage_skill, {
 		"adventurer": self,
 		"value": data.skill_value,

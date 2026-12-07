@@ -47,7 +47,9 @@ func _ready() -> void:
 	next_run_button.pressed.connect(_change_scene.bind(MAIN_GAME_SCENE_PATH))
 	if RunState.deck.is_empty():
 		_setup_test_deck()
-	message = "Buy cards for your deck (max %d cards)." % RunState.MAX_DECK_SIZE
+	Soundlibrary.play_music(Soundlibrary.MUSIC_CARD_PHASE)
+	# The status line starts with whatever text the StatusLabel has in the scene
+	message = status_label.text
 	_roll_offers()
 	_refresh()
 
@@ -70,7 +72,7 @@ func _on_buy_pressed(offer_index: int) -> void:
 		return
 	var card := offers[offer_index]
 	if not RunState.can_afford(card.cost):
-		message = "Not enough points for %s." % card.card_name
+		message = "Not enough cash for %s." % card.card_name
 		_refresh()
 		return
 	if RunState.is_deck_full():
@@ -127,8 +129,8 @@ func _change_scene(path: String) -> void:
 
 func _refresh() -> void:
 	var in_swap := swap_offer_index >= 0
-	points_label.text = "POINTS: %d" % RunState.points
-	deck_title.text = "YOUR DECK  %d/%d" % [RunState.deck.size(), RunState.MAX_DECK_SIZE]
+	points_label.text = "Cash: %d" % RunState.points
+	deck_title.text = "Your Deck  %d/%d" % [RunState.deck.size(), RunState.MAX_DECK_SIZE]
 	if in_swap:
 		status_label.text = "Deck full: click a card in your deck to swap it for %s." % offers[swap_offer_index].card_name
 	else:
@@ -155,11 +157,11 @@ func _build_offers(in_swap: bool) -> void:
 
 		var price_label := Label.new()
 		price_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		price_label.text = "SOLD" if sold[index] else "%d points" % card.cost
+		price_label.text = "Sold" if sold[index] else "%d Cash" % card.cost
 		column.add_child(price_label)
 
 		var buy_button := Button.new()
-		buy_button.text = "SWAPPING..." if index == swap_offer_index else "BUY"
+		buy_button.text = "Swapping..." if index == swap_offer_index else "Buy"
 		buy_button.disabled = sold[index] or in_swap or not RunState.can_afford(card.cost)
 		buy_button.pressed.connect(_on_buy_pressed.bind(index))
 		column.add_child(buy_button)

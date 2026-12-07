@@ -33,9 +33,10 @@ size_flags_horizontal = 2
 size_flags_vertical = 0
 theme_override_colors/font_color = Color(0.956863, 0.78, 0.58, 1)
 theme_override_font_sizes/font_size = 28
-text = "SHOP"
+text = "Shop"
 
 [node name="PointsLabel" type="Label" parent="." unique_id=190565458]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 1157.0
 offset_top = 11.0
@@ -43,9 +44,10 @@ offset_right = 2373.0
 offset_bottom = 42.0
 theme_override_colors/font_color = Color(0.956863, 0.945098, 1, 1)
 theme_override_font_sizes/font_size = 22
-text = "cash: 0"
+text = "Cash: 0"
 
 [node name="StatusLabel" type="Label" parent="." unique_id=1229746734]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 70.0
 offset_top = 534.0
@@ -53,10 +55,11 @@ offset_right = 1286.0
 offset_bottom = 585.0
 theme_override_colors/font_color = Color(0.74, 0.71, 0.82, 1)
 theme_override_font_sizes/font_size = 17
-text = "my cards are too strong for you traveler."
+text = "My cards are too strong for you traveler."
 horizontal_alignment = 1
 
 [node name="DeckTitle" type="Label" parent="." unique_id=1823966053]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 61.0
 offset_top = 569.0
@@ -64,10 +67,21 @@ offset_right = 1277.0
 offset_bottom = 595.0
 theme_override_colors/font_color = Color(0.956863, 0.945098, 1, 1)
 theme_override_font_sizes/font_size = 18
-text = "YOUR DECK  0/10"
+text = "Your Deck  0/20"
 horizontal_alignment = 1
 
+[node name="OffersRow" type="HBoxContainer" parent="." unique_id=1876543210]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 140.0
+offset_top = 90.0
+offset_right = 1140.0
+offset_bottom = 400.0
+theme_override_constants/separation = 48
+alignment = 1
+
 [node name="DeckGrid" type="GridContainer" parent="." unique_id=1449019100]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 674.0
 offset_top = -19.0
@@ -79,6 +93,7 @@ theme_override_constants/v_separation = 8
 columns = 10
 
 [node name="CancelSwapButton" type="Button" parent="." unique_id=31746055]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(150, 44)
 layout_mode = 0
 offset_left = 1132.0
@@ -87,9 +102,10 @@ offset_right = 1282.0
 offset_bottom = 661.0
 size_flags_horizontal = 8
 size_flags_vertical = 8
-text = "CANCEL SWAP"
+text = "Cancel Swap"
 
 [node name="MainMenuButton" type="Button" parent="." unique_id=1102637325]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(150, 44)
 layout_mode = 0
 offset_left = 66.0
@@ -98,9 +114,10 @@ offset_right = 216.0
 offset_bottom = 661.0
 size_flags_horizontal = 0
 size_flags_vertical = 8
-text = "MAIN MENU"
+text = "Main Menu"
 
 [node name="NextRunButton" type="Button" parent="." unique_id=305933712]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(150, 44)
 layout_mode = 0
 offset_left = 599.0
@@ -109,4 +126,4 @@ offset_right = 749.0
 offset_bottom = 661.0
 size_flags_horizontal = 4
 size_flags_vertical = 8
-text = "NEXT RUN"
+text = "Next Run"

@@ -65,6 +65,14 @@ func get_first_with_class(target_class: AdventurerData.HeroClass) -> Adventurer:
 	return null
 
 
+# True if a living member protects the party from this damage type
+func is_protected_from(damage_type: int) -> bool:
+	for adventurer in get_alive():
+		if adventurer.data.protects_party_from == damage_type:
+			return true
+	return false
+
+
 func get_status_lines() -> Array[String]:
 	var lines: Array[String] = []
 	for adventurer in adventurers:

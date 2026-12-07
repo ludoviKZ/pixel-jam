@@ -2502,12 +2502,12 @@ offset_bottom = 411.0
 theme_override_colors/font_color = Color(0.956863, 0.945098, 1, 1)
 theme_override_colors/font_pressed_color = Color(0.090196, 0.082353, 0.168627, 1)
 theme_override_colors/font_hover_color = Color(0.090196, 0.082353, 0.168627, 1)
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("ButtonNormal")
 theme_override_styles/pressed = SubResource("ButtonPressed")
 theme_override_styles/hover = SubResource("ButtonHover")
 theme_override_styles/focus = SubResource("ButtonFocus")
-text = "START GAME"
+text = "Start Game"
 
 [node name="ExitButton" type="Button" parent="." unique_id=1854120523]
 custom_minimum_size = Vector2(0, 54)
@@ -2519,12 +2519,12 @@ offset_bottom = 499.0
 theme_override_colors/font_color = Color(0.956863, 0.945098, 1, 1)
 theme_override_colors/font_pressed_color = Color(0.090196, 0.082353, 0.168627, 1)
 theme_override_colors/font_hover_color = Color(0.090196, 0.082353, 0.168627, 1)
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("ButtonNormal")
 theme_override_styles/pressed = SubResource("ButtonPressed")
 theme_override_styles/hover = SubResource("ButtonHover")
 theme_override_styles/focus = SubResource("ButtonFocus")
-text = "EXIT"
+text = "Exit"
 
 [node name="OptionsButton" type="Button" parent="." unique_id=897330206]
 custom_minimum_size = Vector2(0, 54)
@@ -2536,9 +2536,26 @@ offset_bottom = 579.0
 theme_override_colors/font_color = Color(0.956863, 0.945098, 1, 1)
 theme_override_colors/font_pressed_color = Color(0.090196, 0.082353, 0.168627, 1)
 theme_override_colors/font_hover_color = Color(0.090196, 0.082353, 0.168627, 1)
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("ButtonNormal")
 theme_override_styles/pressed = SubResource("ButtonPressed")
 theme_override_styles/hover = SubResource("ButtonHover")
 theme_override_styles/focus = SubResource("ButtonFocus")
-text = "OPTIONS"
+text = "Options"
+
+[node name="TutorialButton" type="Button" parent="." unique_id=1462093115]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 0
+offset_left = 429.0
+offset_top = 605.0
+offset_right = 889.0
+offset_bottom = 659.0
+theme_override_colors/font_color = Color(0.956863, 0.945098, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.090196, 0.082353, 0.168627, 1)
+theme_override_colors/font_hover_color = Color(0.090196, 0.082353, 0.168627, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("ButtonNormal")
+theme_override_styles/pressed = SubResource("ButtonPressed")
+theme_override_styles/hover = SubResource("ButtonHover")
+theme_override_styles/focus = SubResource("ButtonFocus")
+text = "How To Play"
