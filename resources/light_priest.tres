@@ -6,12 +6,13 @@
 [resource]
 script = ExtResource("1_hfmvm")
 id = &"light_priest"
-hero_name = "Light_priest"
+hero_name = "Light Priest"
 hero_class = 3
 sprite_sheet = ExtResource("2_a6b3j")
 hframes = 7
 vframes = 7
 frame = 17
-ability_description = "protects the party from dark damage"
+ability_description = "Protects the party from dark damage."
 protects_party_from = 4
+attack = 3
 metadata/_custom_type_script = "uid://b7uaqhl33wjml"

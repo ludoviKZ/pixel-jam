@@ -14,6 +14,6 @@ vframes = 7
 frame = 27
 max_hp = 3
 attack = 3
-ability_description = "protects the pary from fire damage"
+ability_description = "Protects the party from fire damage."
 protects_party_from = 2
 metadata/_custom_type_script = "uid://b7uaqhl33wjml"

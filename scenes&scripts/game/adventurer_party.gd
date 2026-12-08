@@ -1,6 +1,9 @@
 extends Node
 class_name AdventurerParty
 
+# Short event text for the game to show (e.g. "Blocked by Fire Mage")
+signal notice(text: String)
+
 var party_data: PartyData
 var adventurers: Array[Adventurer] = []
 
@@ -67,10 +70,15 @@ func get_first_with_class(target_class: AdventurerData.HeroClass) -> Adventurer:
 
 # True if a living member protects the party from this damage type
 func is_protected_from(damage_type: int) -> bool:
+	return get_protector(damage_type) != null
+
+
+# The living member that blocks this damage type for the party, if any
+func get_protector(damage_type: int) -> Adventurer:
 	for adventurer in get_alive():
 		if adventurer.data.protects_party_from == damage_type:
-			return true
-	return false
+			return adventurer
+	return null
 
 
 func get_status_lines() -> Array[String]:

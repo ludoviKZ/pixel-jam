@@ -181,5 +181,5 @@ static func mod_typed_damage(ctx: Dictionary) -> void:
 static func ice_mod(ctx: Dictionary) -> void:
 	mod_typed_damage(ctx)
 
-static func whater_mod(ctx: Dictionary) -> void:
+static func water_mod(ctx: Dictionary) -> void:
 	mod_typed_damage(ctx)

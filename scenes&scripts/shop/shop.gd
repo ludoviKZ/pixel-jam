@@ -21,7 +21,10 @@ const TEST_POINTS := 20
 	preload("res://resources/small_pile.tres"),
 	preload("res://resources/fire_mod.tres"),
 	preload("res://resources/ice_weapons.tres"),
-	preload("res://resources/shield.tres")
+	preload("res://resources/shield.tres"),
+	preload("res://resources/Skull.tres"),
+	preload("res://resources/ice_mod.tres"),
+	preload("res://resources/whater_mod.tres")
 ]
 @export var offer_count: int = 3
 

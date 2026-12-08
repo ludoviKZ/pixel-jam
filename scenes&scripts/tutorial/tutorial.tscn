@@ -150,8 +150,8 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.956863, 0.945098, 1, 1)
 theme_override_font_sizes/font_size = 18
-text = "The Shop
-After a run you can spend cash in the boss shop. Your deck holds up to 20 cards: when it is full, buying a card means swapping one out."
+text = "Your Deck
+Every run you get a new random deck of 15 cards: rooms, modifiers and a boss buff. Rooms and modifiers you play stay in the dungeon."
 autowrap_mode = 3
 
 [node name="CloseButton" type="Button" parent="."]

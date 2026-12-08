@@ -12,3 +12,4 @@ sprite_sheet = ExtResource("2_sheet")
 hframes = 7
 vframes = 7
 frame = 29
+attack = 3
