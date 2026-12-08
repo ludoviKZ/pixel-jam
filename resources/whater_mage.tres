@@ -5,8 +5,8 @@
 
 [resource]
 script = ExtResource("1_wdrl3")
-id = &"whater_mage"
-hero_name = "whater Mage"
+id = &"water_mage"
+hero_name = "Water Mage"
 hero_class = 2
 sprite_sheet = ExtResource("2_23rpi")
 hframes = 7
@@ -14,6 +14,6 @@ vframes = 7
 frame = 24
 max_hp = 3
 attack = 3
-ability_description = "protects the pary from whater damage"
+ability_description = "Protects the party from water damage."
 protects_party_from = 3
 metadata/_custom_type_script = "uid://b7uaqhl33wjml"

@@ -23,18 +23,22 @@ const HAND_AREA_LEFT := 24.0
 const HAND_AREA_RIGHT := 1106.0
 const HAND_CARD_TOP := 482.0
 
-@export var starting_deck: Array[CardData] = [
+# Every run gets a new random deck built from this pool.
+# The deck_*_count settings say how many cards of each type it gets.
+@export var card_pool: Array[CardData] = [
 	preload("res://resources/spike_pit.tres"),
 	preload("res://resources/Goblin.tres"),
-	preload("res://resources/spike_pit.tres"),
-	preload("res://resources/Goblin.tres"),
+	preload("res://resources/Skull.tres"),
 	preload("res://resources/small_pile.tres"),
 	preload("res://resources/fire_mod.tres"),
-	preload("res://resources/spike_pit.tres"),
-	preload("res://resources/Goblin.tres"),
-	preload("res://resources/small_pile.tres"),
-	preload("res://resources/fire_mod.tres")
+	preload("res://resources/ice_mod.tres"),
+	preload("res://resources/whater_mod.tres"),
+	preload("res://resources/ice_weapons.tres"),
+	preload("res://resources/shield.tres")
 ]
+@export var deck_room_count: int = 10
+@export var deck_modifier_count: int = 4
+@export var deck_buff_count: int = 1
 
 var draw_pile: Array[CardData] = []
 var discard_pile: Array[CardData] = []
@@ -67,6 +71,29 @@ func _process(_delta: float) -> void:
 	if next_hovered_index != hovered_index:
 		hovered_index = next_hovered_index
 		_update_visuals()
+
+
+# Builds the draw pile from `deck` (the run's deck, see RunState.deck).
+# Picks random cards from card_pool: deck_room_count rooms, deck_modifier_count
+# modifiers and deck_buff_count buffs. Call it several times to offer deck choices.
+func build_random_deck() -> Array[CardData]:
+	var deck: Array[CardData] = []
+	_add_random_cards(deck, CardData.CardType.ROOM, deck_room_count)
+	_add_random_cards(deck, CardData.CardType.MODIFIER, deck_modifier_count)
+	_add_random_cards(deck, CardData.CardType.BUFF, deck_buff_count)
+	deck.shuffle()
+	return deck
+
+
+func _add_random_cards(deck: Array[CardData], card_type: CardData.CardType, count: int) -> void:
+	var options: Array[CardData] = []
+	for card in card_pool:
+		if card != null and card.card_type == card_type:
+			options.append(card)
+	if options.is_empty():
+		return
+	for _index in range(count):
+		deck.append(options.pick_random())
 
 
 # Builds the draw pile from `deck` (the run's deck, see RunState.deck).

@@ -15,8 +15,11 @@ func setup(adventurer_data: AdventurerData) -> void:
 func take_damage(amount: int, damage_type: int = CardData.DamageType.FIS) -> void:
 	# e.g. a living Fire Mage blocks all fire damage to the party
 	var party := get_parent() as AdventurerParty
-	if party != null and party.is_protected_from(damage_type):
-		return
+	if party != null:
+		var protector := party.get_protector(damage_type)
+		if protector != null:
+			party.notice.emit("Blocked by %s" % protector.data.hero_name)
+			return
 	var applied_damage := maxi(amount, 0)
 	var was_alive := is_alive()
 	hp = maxi(0, hp - applied_damage)

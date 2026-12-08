@@ -47,10 +47,13 @@ const DEAD_TINT := Color(0.35, 0.3, 0.4, 0.6)
 const PARTY_MARKER_STEP: float = 20.0
 const PARTY_MARKER_MOVE_TIME: float = 0.4
 const BOSS_ROOM_INDEX: int = 4
-# Loaded at runtime (not preloaded) because the shop scene also loads this scene
-const SHOP_SCENE_PATH: String = "res://scenes&scripts/shop/shop.tscn"
-# TODO: placeholder until the points system is decided
-const PLACEHOLDER_POINTS_PER_PARTY: int = 5
+const FLOATING_MESSAGE_TIME: float = 1.6
+const PARTY_NOTICE_COLOR := Color(1.0, 0.9, 0.55, 1)
+const HAND_NOTICE_COLOR := Color(1.0, 0.62, 0.45, 1)
+# Hand messages appear centred just above the hand
+const HAND_NOTICE_POSITION := Vector2(565, 474)
+const DECK_NOTICE_POSITION := Vector2(565, 444)
+const HERO_POPUP_WIDTH: float = 240.0
 const RESOLUTION_STEP_DELAY: float = 1.5
 const BOSS_ROUND_DELAY: float = 1.0
 const END_OF_RUN_DELAY: float = 2.5
@@ -79,6 +82,12 @@ var current_party_index: int = -1
 var pending_end_turn_draw: int = 0
 var cards_played_this_turn: int = 0
 var tutorial: Control
+# Party messages arriving close together are stacked instead of overlapping
+var _last_party_notice_time: float = -10.0
+var _party_notice_stack: int = 0
+var hero_popup: PanelContainer
+var hero_popup_title: Label
+var hero_popup_body: Label
 
 @onready var turn_status_label: Label = $TurnStatus
 @onready var end_turn_button: Button = $EndTurnButton
@@ -102,7 +111,8 @@ var tutorial: Control
 
 func _ready() -> void:
 	# The deck carries over between runs; the starting deck is only used for a new game
-	RunState.ensure_deck(card_hand.starting_deck)
+	# A new random deck every run
+	RunState.set_deck(card_hand.build_random_deck())
 	room_board.initialize()
 	card_hand.initialize(RunState.deck)
 	end_turn_button.pressed.connect(_end_player_turn)
@@ -110,6 +120,7 @@ func _ready() -> void:
 	room_board.cards_discarded.connect(card_hand.discard_cards)
 	boss_state.changed.connect(_update_boss_bars)
 	boss_state.setup(boss_max_hp, boss_attack)
+	_build_hero_popup()
 	_start_party(0)
 
 
@@ -156,6 +167,7 @@ func _start_party(party_index: int) -> void:
 	current_party.name = "CurrentAdventurerParty"
 	add_child(current_party)
 	current_party.setup(party_rosters[party_index])
+	current_party.notice.connect(_on_party_notice)
 	if current_party.adventurers.is_empty():
 		push_error("MainGame: %s has no adventurers." % party_rosters[party_index].party_name)
 		_advance_party()
@@ -165,6 +177,7 @@ func _start_party(party_index: int) -> void:
 	_start_player_turn()
 	_update_party_labels()
 	_set_game_state(GameState.PLAYER_TURN)
+	_check_playable_cards()
 
 
 func _play_room_sound(room_card: CardData) -> void:
@@ -178,10 +191,16 @@ func _play_room_sound(room_card: CardData) -> void:
 func _start_player_turn() -> void:
 	cards_played_this_turn = 0
 	# Refill to the base hand size, then add any bonus draws on top (max 8 cards).
+	var wanted := maxi(CardHand.BASE_HAND_SIZE - card_hand.get_hand_size(), 0) + pending_end_turn_draw
+	var hand_before := card_hand.get_hand_size()
 	card_hand.refill_hand(CardHand.BASE_HAND_SIZE)
 	if pending_end_turn_draw > 0:
 		draw_cards(pending_end_turn_draw)
 		pending_end_turn_draw = 0
+	# Draw and discard piles both empty: say so instead of failing silently
+	var drawn := card_hand.get_hand_size() - hand_before
+	if drawn < wanted and card_hand.get_hand_size() < CardHand.MAX_HAND_SIZE:
+		show_floating_message("No cards left to draw", DECK_NOTICE_POSITION, HAND_NOTICE_COLOR)
 
 
 func get_plays_left() -> int:
@@ -279,7 +298,6 @@ func boss_fight() -> void:
 
 
 func _advance_party() -> void:
-	_award_points()
 	if not boss_state.is_alive():
 		_end_run(false)
 		return
@@ -290,29 +308,13 @@ func _advance_party() -> void:
 	_start_party(next_party_index)
 
 
-func _award_points() -> void:
-	# TODO: points system to be decided (e.g. soul_value of the heroes killed).
-	RunState.add_points(PLACEHOLDER_POINTS_PER_PARTY)
-
-
 func _end_run(won: bool) -> void:
 	if game_state == GameState.COMPLETE:
 		return
 	_set_game_state(GameState.COMPLETE)
 	turn_status_label.text = "Every party fell!\nYou win" if won else "The boss was slain\nRun over"
 	await get_tree().create_timer(END_OF_RUN_DELAY).timeout
-	_go_to_shop()
-
-
-func _go_to_shop() -> void:
-	var shop_scene := load(SHOP_SCENE_PATH) as PackedScene
-	if shop_scene == null:
-		push_error("MainGame: Could not load the shop scene at %s." % SHOP_SCENE_PATH)
-		_return_to_main_menu()
-		return
-	var error := get_tree().change_scene_to_packed(shop_scene)
-	if error != OK:
-		push_error("Could not open the shop: %s" % error_string(error))
+	_return_to_main_menu()
 
 
 func _return_to_main_menu() -> void:
@@ -348,6 +350,8 @@ func _update_player_turn_status() -> void:
 
 
 func _update_party_labels() -> void:
+	# The portraits are rebuilt, so a popup pointing at an old one would be stale
+	_hide_hero_popup()
 	var members: Array[Adventurer] = []
 	if is_instance_valid(current_party):
 		members = current_party.adventurers
@@ -370,7 +374,7 @@ func _show_current_party(members: Array[Adventurer]) -> void:
 		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.add_theme_constant_override("separation", 10)
 
-		var portrait := _make_portrait(adventurer.data, CURRENT_PORTRAIT_SIZE)
+		var portrait := _make_portrait(adventurer.data, CURRENT_PORTRAIT_SIZE, adventurer)
 		var info := Label.new()
 		info.text = "%s\n%d/%d HP" % [adventurer.data.hero_name, adventurer.hp, adventurer.data.max_hp]
 		info.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -438,7 +442,8 @@ func _move_party_marker(room_index: int) -> void:
 	await tween.finished
 
 
-func _make_portrait(data: AdventurerData, portrait_size: float) -> TextureRect:
+# `adventurer` is the live hero (for current HP), null for upcoming parties
+func _make_portrait(data: AdventurerData, portrait_size: float, adventurer: Adventurer = null) -> TextureRect:
 	var portrait := TextureRect.new()
 	portrait.texture = data.get_portrait()
 	portrait.custom_minimum_size = Vector2(portrait_size, portrait_size)
@@ -446,8 +451,84 @@ func _make_portrait(data: AdventurerData, portrait_size: float) -> TextureRect:
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	portrait.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	portrait.tooltip_text = data.hero_name
+	portrait.mouse_filter = Control.MOUSE_FILTER_STOP
+	portrait.mouse_entered.connect(_show_hero_popup.bind(data, adventurer, portrait))
+	portrait.mouse_exited.connect(_hide_hero_popup)
 	return portrait
+
+
+# --- Hero popup: hover a portrait to see what that hero does ---
+
+func _build_hero_popup() -> void:
+	hero_popup = PanelContainer.new()
+	hero_popup.visible = false
+	hero_popup.z_index = 55
+	hero_popup.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hero_popup.custom_minimum_size = Vector2(HERO_POPUP_WIDTH, 0)
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.09, 0.08, 0.15, 0.96)
+	style.border_color = Color("#393454")
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(6)
+	style.set_content_margin_all(10)
+	hero_popup.add_theme_stylebox_override("panel", style)
+
+	var content := VBoxContainer.new()
+	content.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	content.add_theme_constant_override("separation", 6)
+	hero_popup.add_child(content)
+
+	hero_popup_title = Label.new()
+	hero_popup_title.add_theme_font_size_override("font_size", 20)
+	hero_popup_title.add_theme_color_override("font_color", Color(0.956863, 0.78, 0.58, 1))
+	content.add_child(hero_popup_title)
+
+	# Readable font for the explanation, like card descriptions
+	hero_popup_body = Label.new()
+	hero_popup_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hero_popup_body.custom_minimum_size = Vector2(HERO_POPUP_WIDTH - 24, 0)
+	hero_popup_body.add_theme_font_override("font", ThemeDB.get_default_theme().default_font)
+	hero_popup_body.add_theme_font_size_override("font_size", 14)
+	hero_popup_body.add_theme_color_override("font_color", Color(0.88, 0.86, 0.95, 1))
+	content.add_child(hero_popup_body)
+	add_child(hero_popup)
+
+
+func _show_hero_popup(data: AdventurerData, adventurer: Adventurer, anchor: Control) -> void:
+	if hero_popup == null or is_instance_valid(tutorial):
+		return
+	var class_name_text: String = String(AdventurerData.HeroClass.keys()[data.hero_class]).capitalize()
+	var hp_text := "%d/%d" % [adventurer.hp, data.max_hp] if adventurer != null else str(data.max_hp)
+	var ability := data.ability_description.strip_edges()
+	hero_popup_title.text = data.hero_name
+	hero_popup_body.text = "%s  |  HP %s  |  Attack %d\n%s" % [
+		class_name_text, hp_text, data.attack,
+		ability if ability != "" else "No special ability."
+	]
+	hero_popup.visible = true
+	_place_hero_popup(anchor)
+	# Wrapped text only knows its height after layout, so place it again next frame
+	_place_hero_popup.call_deferred(anchor)
+
+
+# To the right of the portrait, kept inside the screen
+func _place_hero_popup(anchor: Control) -> void:
+	if not is_instance_valid(anchor) or not hero_popup.visible:
+		return
+	hero_popup.reset_size()
+	var anchor_rect := anchor.get_global_rect()
+	var popup_size := hero_popup.get_combined_minimum_size()
+	var screen := get_viewport_rect().size
+	var popup_position := Vector2(anchor_rect.end.x + 8.0, anchor_rect.position.y)
+	if popup_position.x + popup_size.x > screen.x - 8.0:
+		popup_position.x = anchor_rect.position.x - popup_size.x - 8.0
+	popup_position.y = clampf(popup_position.y, 8.0, screen.y - popup_size.y - 8.0)
+	hero_popup.global_position = popup_position
+
+
+func _hide_hero_popup() -> void:
+	if hero_popup != null:
+		hero_popup.visible = false
 
 
 func _clear_children(node: Node) -> void:
@@ -489,6 +570,7 @@ func draw_cards(amount: int) -> void:
 func _play_selected_card(room_index: int) -> void:
 	if get_plays_left() <= 0:
 		turn_status_label.text = "No plays left\nEnd your turn"
+		_show_hand_notice("No plays left, end your turn")
 		return
 	var selected_card := card_hand.get_selected_card()
 	var result := room_board.try_play_card(selected_card, room_index, boss_state)
@@ -503,3 +585,66 @@ func _play_selected_card(room_index: int) -> void:
 		card_hand.discard_card(played_card)
 	cards_played_this_turn += 1
 	_update_player_turn_status()
+	_check_playable_cards()
+
+
+# --- Floating messages ---
+
+# Tells the player when nothing more can be played this turn
+func _check_playable_cards() -> void:
+	if game_state != GameState.PLAYER_TURN:
+		return
+	if card_hand.get_hand_size() == 0:
+		_show_hand_notice("Out of cards, end your turn")
+	elif get_plays_left() <= 0:
+		_show_hand_notice("No plays left, end your turn")
+	elif not _has_playable_card():
+		_show_hand_notice("No playable cards, end your turn")
+
+
+# Rooms and buffs can always be played; a modifier needs a room of its type
+func _has_playable_card() -> bool:
+	for card in card_hand.hand_cards:
+		if card == null:
+			continue
+		if card.card_type != CardData.CardType.MODIFIER:
+			return true
+		for room_index in room_board.get_room_count():
+			var room_card := room_board.get_room_card(room_index)
+			if room_card != null and room_card.room_type == card.modifier_target_room_type:
+				return true
+	return false
+
+
+func _show_hand_notice(text: String) -> void:
+	show_floating_message(text, HAND_NOTICE_POSITION, HAND_NOTICE_COLOR)
+
+
+# Blocked / disarmed messages appear above the party marker
+func _on_party_notice(text: String) -> void:
+	var now := Time.get_ticks_msec() / 1000.0
+	_party_notice_stack = _party_notice_stack + 1 if now - _last_party_notice_time < 0.6 else 0
+	_last_party_notice_time = now
+	var at := party_marker.position + Vector2(0, -40.0 - 24.0 * _party_notice_stack)
+	show_floating_message(text, at, PARTY_NOTICE_COLOR)
+
+
+# Text that floats up and fades out. `at` is the bottom centre of the text.
+func show_floating_message(text: String, at: Vector2, color: Color) -> void:
+	var label := Label.new()
+	label.text = text
+	label.z_index = 60
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("font_size", 20)
+	label.add_theme_color_override("font_color", color)
+	label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 1))
+	label.add_theme_constant_override("outline_size", 6)
+	add_child(label)
+	label.reset_size()
+	label.position = at - Vector2(label.size.x * 0.5, label.size.y)
+
+	var tween := create_tween().set_parallel(true)
+	tween.tween_property(label, "position:y", label.position.y - 30.0, FLOATING_MESSAGE_TIME)
+	tween.tween_property(label, "modulate:a", 0.0, FLOATING_MESSAGE_TIME * 0.5).set_delay(FLOATING_MESSAGE_TIME * 0.5)
+	tween.chain().tween_callback(label.queue_free)

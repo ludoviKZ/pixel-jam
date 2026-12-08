@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_s6smg")
-id = &"Rouge_base"
+id = &"base_rogue"
 hero_name = "Rogue"
 hero_class = 1
 sprite_sheet = ExtResource("2_sheet")
@@ -13,6 +13,7 @@ hframes = 7
 vframes = 7
 frame = 3
 max_hp = 5
-ability_description = "negate the first trap room the party runs into"
+ability_description = "Negates the first trap room the party runs into."
 on_enter_room_skill = &"disarm_first_trap"
+attack = 3
 metadata/_custom_type_script = "uid://b7uaqhl33wjml"

@@ -18,6 +18,9 @@ static func disarm_first_trap(ctx: Dictionary) -> void:
 	if not hero.has_used_ability and room.card_data.room_type == CardData.RoomType.TRAP:
 		hero.has_used_ability = true
 		ctx["cancel_room_damage"] = true
+		var party = hero.get_parent()
+		if party is AdventurerParty:
+			party.notice.emit("%s disarmed the trap" % hero.data.hero_name)
 
 # Priest: heals self after each room it survives (use as on_exit_room_skill)
 static func heal_on_survive(ctx: Dictionary) -> void:
